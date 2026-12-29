@@ -67,4 +67,8 @@ with sync_playwright() as engine:
     }]})""")
     page.reload()
     assert 'Legacy' in page.inner_text('#cards') and '1,900' in page.inner_text('strong')
+    assert page.locator("link[rel=canonical]").get_attribute("href") == "https://studyoverseehq-star.github.io/study-abroad-toolkit/"
+    assert "Legacy" not in page.get_by_text("Share feedback on GitHub").get_attribute("href")
+    page.click("summary")
+    assert page.get_by_text("For example, two extra",exact=False).is_visible()
     browser.close()
