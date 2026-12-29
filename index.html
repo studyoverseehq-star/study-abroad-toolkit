@@ -449,7 +449,7 @@ article{padding:17px}
 <div class="pinfo">
 <h3>What to check</h3>
 <p id="advice"></p><div id="pLinks" class="resources"></div>
-<p class="note">Reference figures are editable and have not been independently verified. Check the rules for your date before relying on them.</p>
+<p class="note">Reference figures are editable and may change. Check the rules for your date before relying on them.</p>
 </div>
 </div>
 </div>
@@ -743,7 +743,16 @@ get('clearFind').onclick=()=>{region.value=kind.value=query.value='';region.onch
 get('manual').onclick=()=>edit(-1)
 cities()
 searchSchools()
-// Rule profiles use reference values from the project brief, not a live policy feed.
+// Fixed reference data, not a live policy feed. Confirm the rules when applying.
+// IRCC proof of financial support, modified 2026-08-28. See the Canada link below.
+// Use full-year figures for the date ranges checked. Keep Quebec and short courses manual.
+function canadaAnnualSupport(months,area,dependants,filing){
+ if(area==='Quebec'||months<12||!Number.isInteger(dependants)||dependants<0||
+    !filing||filing<'2025-01-01'||filing>'2026-12-31')return ''
+ const updated=filing>='2026-09-01'
+ const table=updated?[23448,29192,35888,43572,49419,55736,62054]:[22895,28502,35040,42543,48252,54420,60589]
+ return table[Math.min(dependants,6)]+Math.max(0,dependants-6)*(updated?6318:6170)
+}
 // Money inside the calculator is in hundredths of the relevant currency.
 const proofProfiles={
  UK:{
@@ -773,8 +782,8 @@ const proofProfiles={
   link:['IRCC financial support','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html'],
   more:[['Quebec requirements','https://www.quebec.ca/en/education/study-quebec/required-conditions/costs-studies']],
   docs:['Acceptance letter, tuition receipt, transport estimate and proof of support for accompanying family members.','Check IRCC’s accepted evidence, such as a GIC, education loan or bank records. Follow Quebec instructions for a CAQ if applicable.'],
-  history:'IRCC lists statements for the past four months as one evidence option. A statement history is different from a continuous minimum balance. Check local office instructions.',
-  rate:(m,area,d,year)=>['Living funds for '+(d+1)+(d?' people':' person')+' for the period',!d&&m>=12&&year===2026?23448:''],
+  history:'If using bank statements, IRCC lists the past six months, including the month you apply or the month before. Document the source of income shown. This is a statement history, not a six-month holding rule. Check local visa office instructions.',
+  rate:(m,area,d,year,filing)=>['Living funds for '+(d+1)+(d?' people':' person')+' for the period',canadaAnnualSupport(m,area,d,filing)],
   calc:x=>({living:x.rate,tuition:x.unpaid,other:x.travel,formula:'Family living amount plus unpaid tuition and required transportation.'})
  },
  Germany:{
@@ -929,7 +938,7 @@ function convertBank(minor,quote){
   if(manual){
    hint+='Use the full required amount after recognised payments and before the funding you’ll enter next. Tuition, housing and dependants are not added again.'
   }else{
-   const [label,rateValue]=profile.rate(m,val('area'),d,year)
+   const [label,rateValue]=profile.rate(m,val('area'),d,year,val('applyOn'))
    put('ruleName',label)
    get('ruleRate').min=usa?'0':'0.01'
    if(reset){
@@ -938,7 +947,10 @@ function convertBank(minor,quote){
     get('shortCap').value=6665
    }
    if(uk)hint+='Maintenance is capped at nine months. Use the required total for all eligible dependants separately.'
-   if(ca)hint+='Use the IRCC amount for your family size, duration and date. The 2026 single-person example is for one year only. Do not prorate without confirmation.'
+   if(ca){
+    if(rateValue==='')hint+='Enter the applicable IRCC amount for everyone, including the student. Check shorter programmes and later years directly with IRCC. Do not prorate without confirmation.'
+    else hint+='The yearly IRCC amount covers the student and all accompanying family members. '+(val('applyOn')>='2026-09-01'?'The rate shown took effect on 1 September 2026.':'The rate shown covers applications from 1 January 2025 through 31 August 2026.')+' Add tuition and travel separately.'
+   }
    if(usa)hint+='Copy each item from the school’s expense schedule. Use the full-total option if housing is bundled.'
    if(place==='France')hint+='Enter the verified monthly figure from your visa instructions. No default is assumed.'
    if(place==='Netherlands')hint+='For university study, confirm the applicable year and number of months with the institution.'

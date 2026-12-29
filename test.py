@@ -202,7 +202,20 @@ with sync_playwright() as engine:
     assert page.input_value('#ruleRate')=='23448'
     fund(tuitionPOF=10000, paidPOF=500, travel=1052)
     check_result('CAD 34,000.00')
-    start('Canada',family=2)
+    assert 'past six months' in page.inner_text('#timing')
+    assert 'four months' not in page.inner_text('#timing')
+    # One student plus accompanying family members, outside Quebec.
+    for date,amounts in [
+        ('2026-08-31',[22895,28502,35040,42543,48252,54420,60589,66759,72929]),
+        ('2026-09-01',[23448,29192,35888,43572,49419,55736,62054,68372,74690])
+    ]:
+        assert page.evaluate('''date=>Array.from({length:9}, (_,d)=>
+                canadaAnnualSupport(12,'Outside Quebec',d,date))''',date) == amounts
+        start('Canada',family=2,date=date)
+        assert page.input_value('#ruleRate')==str(amounts[2])
+        fund(tuitionPOF=9000,travel=2000)
+        check_result(f'CAD {amounts[2]+11000:,.2f}')
+    start('Canada',family=2,months=8)
     assert not page.input_value('#ruleRate')
     fund(tuitionPOF=9000,travel=2000,ruleRate=35000)
     check_result('CAD 46,000.00')

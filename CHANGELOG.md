@@ -1,5 +1,13 @@
 # Changes
 
+## 4.0.1
+
+- Corrects the Canadian bank evidence example to six months of statements with documented income sources. IRCC also accepts other types of evidence.
+- Uses IRCC’s first-year living expenses table outside Quebec for the applicable family size and filing date, including the 1 September 2026 change. Quebec, courses under 12 months and dates outside 2025–26 retain manual entry.
+- Adds tests for both sides of the effective date, families of one through nine, manual entry and the statement guidance.
+
+[IRCC proof of financial support](https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html)
+
 ## 4.0.0 candidate
 
 - Makes student visa proof of funds the opening tool. A shared form covers the study plan, costs, financial evidence and a printable report.
