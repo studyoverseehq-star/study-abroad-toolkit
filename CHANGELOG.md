@@ -1,6 +1,10 @@
 # Changes
 
-## 3.0.0 candidate
+## 3.1.0 candidate
+
+Adds the University Finder, 20 destinations, manual funding estimates, PLN and mobile browser tests.
+
+## 3.0.0
 
 Updates the StudyOversee layout, displays cost differences, adds a currency swap button and labels checklist progress for screen readers. Includes offline Poppins fonts under the SIL Open Font License embedded in index.html.
 

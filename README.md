@@ -4,11 +4,19 @@
 
 Compare first-year costs after scholarships, estimate the funding gap for a visa, and keep track of applications. Free to use without registration.
 
+## University finder
+
+Search 953 listings across 20 countries by institution, city or country. Select your comparison currency under Compare offers first. Add a result and enter your own converted costs. Use Enter manually for missing universities.
+
+Data comes primarily from the [Research Organization Registry](https://ror.org/) (CC0), with selected additional universities. ROR listings are not accreditation checks. Cities may refer to a main campus. Institution types are inferred from names. Some links were extracted from university websites and may change. Links marked Search open a Google search limited to the institution domain. Do not enter private data into searches.
+
+Check your local consulate and university for current rules, tuition and deadlines. Directory dates refer to compilation. Individual policies and links have not all been independently verified.
+
 ## Planning an offer
 
-- **Compare offers** keeps 21 independent currency lists. Remove fictional examples before choosing between offers.
+- **Compare offers** keeps 22 independent currency lists. Remove fictional examples before choosing between offers.
 - **Convert total** copies the selected net cost into a separate estimate. Choose the currency you pay in, then request a dated Frankfurter rate or type a bank quote expressed as destination units per source unit. Use Swap currencies to reverse the pair. Budget for fees separately.
-- **Visa & funding** links to UK, Canadian and Australian guidance and scholarship sources. Canada’s awards link covers UBC only. Check eligibility and dates at the source. The gap equals required evidence minus available funds, floored at zero. Application and other fees are added separately.
+- **Visa & funding** links to guidance and funding resources for 20 countries. Other destination supports manual estimates in any listed currency. Canada’s awards link covers UBC only. Check eligibility and dates at the source. The gap equals required evidence minus available funds, floored at zero. Application and other fees are added separately.
 - **Checklist** saves six milestones on this browser.
 
 ## Privacy and offline use

@@ -77,4 +77,36 @@ with sync_playwright() as engine:
     assert "Legacy" not in page.get_by_text("Share feedback on GitHub").get_attribute("href")
     page.click("summary")
     assert page.get_by_text("For example, two extra",exact=False).is_visible()
+    page.set_viewport_size(dict(width=360,height=800))
+    page.click('[data-view=finder]')
+    assert page.locator('#region option').count()==21
+    for country in page.locator('#region option').all_text_contents()[1:]:
+        page.select_option('#region',country)
+        assert page.locator('.school').count()>0,country
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),country
+    page.select_option('#region','United States')
+    page.select_option('#town','Cambridge')
+    page.fill('#query','harvard')
+    assert page.locator('.school h3').first.inner_text()=='Harvard University'
+    page.select_option('#kind','Technology')
+    assert not page.locator('.school').count()
+    page.click('#clearFind')
+    page.click('#more')
+    assert page.locator('.school').count()==20
+    page.fill('#query','Harvard')
+    page.click('.school button')
+    assert page.input_value('[name=school]')=='Harvard University'
+    for k in ['rent','tuition','food','other']:
+        page.fill('[name='+k+']','100')
+    page.click('form .primary')
+    assert page.locator('#budget').is_visible() and 'Harvard University' in page.inner_text('#cards')
+    page.click('[data-view=funding]')
+    assert page.locator('#country option').count()==21
+    page.select_option('#country','United States')
+    assert 'USD' in page.inner_text('#unit')
+    page.select_option('#country','Poland')
+    assert 'PLN' in page.inner_text('#unit')
+    page.select_option('#country','Other destination')
+    page.select_option('#manualCode','NGN')
+    assert 'NGN' in page.inner_text('#unit') and not page.locator('#visa').is_visible()
     browser.close()
