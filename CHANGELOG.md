@@ -1,5 +1,13 @@
 # Changes
 
+## 4.0.0 candidate
+
+- Makes student visa proof of funds the opening tool. A shared form covers the study plan, costs, financial evidence and a printable report.
+- Adds separate calculations for the UK, United States, Canada, Germany, France, Netherlands and Ireland. Keeps manual targets for other destinations and special cases.
+- Adds UK bank date and housing credit checks, funding confirmation, home-currency estimates and official guidance. Reference amounts are editable and require confirmation.
+- Retains the university directory, offer comparisons, currency converter, checklist, feedback links and analytics. No proof of funds entries are saved to browser storage.
+- Expands browser tests for local calculations, input validation, print layout, family cases, bank evidence and currency conversions.
+
 ## 3.1.0 candidate
 
 Adds the University Finder, 20 destinations, manual funding estimates, PLN and mobile browser tests.

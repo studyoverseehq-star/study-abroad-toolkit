@@ -1,8 +1,37 @@
-# Study Abroad Toolkit
+# StudyOversee Student Proof of Funds Calculator
 
-[Open the planner](https://studyoverseehq-star.github.io/study-abroad-toolkit/) · [Report a bug](https://github.com/studyoverseehq-star/study-abroad-toolkit/issues)
+[Open the calculator](https://studyoverseehq-star.github.io/study-abroad-toolkit/) · [Report a problem](https://github.com/studyoverseehq-star/study-abroad-toolkit/issues)
 
-Compare first-year costs after scholarships, estimate the funding gap for a visa, and keep track of applications. Free to use without registration.
+Estimate the money you need to document for a student visa. See the amount you can already document and how much is still missing. Free to use without an account.
+
+**Check the current rules before relying on this estimate.** The reference amounts in this version come from the project brief. They have not been independently verified for your filing date. Follow the official links and confirm the assessment period, amounts, payment credits, dependants and accepted funding sources with your visa office and school. A zero gap does not guarantee a visa or confirm that your documents are valid.
+
+## How to use the calculator
+
+1. **Study plans** — Choose the destination, course length, number of accompanying dependants and planned application date. Enter a university from the suggestions or type its name. Programme, campus, nationality and residence are optional report details. The calculator does not infer exemptions from them.
+2. **Costs** — Enter tuition for the relevant period, recognised payments, accommodation and any required extras. Check the editable figures. When using an official total, enter the complete target after recognised payments and before the funding entered in the next step. Do not deduct an award twice.
+3. **Funding** — Enter one account balance, account holder category, dates and currency. Enter additional eligible sponsorship, awards and approved loans separately. Confirm which funds qualify. The app excludes unconfirmed sources. If currencies differ, enter units of the bank or home currency for one unit of the required currency. Use the quote and valuation date your authority requires.
+4. **Report** — Review tuition still due, maintenance, total proof of funds, eligible funding, the gap and any home-currency equivalents. Check the bank evidence and document list. Use **Print / Save PDF** for a private copy.
+
+The gap is the required proof of funds minus eligible funding, with a minimum of zero. Paid tuition reduces the unpaid balance. Each destination determines which costs contribute to the proof of funds. Application and medical fees entered separately are outside the target.
+
+### Destination rules and sources
+
+| Destination | How this version estimates the amount |
+| --- | --- |
+| [United Kingdom](https://www.gov.uk/student-visa/money) | Unpaid tuition plus up to nine months of student maintenance, plus any confirmed dependant requirement. Check London and outside-London rates. Accommodation credit requires an eligible payment to the sponsor and a confirmed cap. The cash check uses the lowest balance across the final 28 days and an end date no more than 31 days before filing. [Evidence rules](https://www.gov.uk/guidance/financial-evidence-for-student-and-child-student-route-applicants) |
+| [United States](https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html) | Use the school’s Form I-20 funding total or itemise unpaid tuition and housing, living costs, insurance, fees and family costs. There is no universal dollar amount. |
+| [Canada](https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html) | Add unpaid tuition, living support for the full family and travel. The editable 2026 reference covers one person outside Quebec for one year. Other years, shorter courses and families require the applicable amount. [Quebec](https://www.quebec.ca/en/education/study-quebec/required-conditions/costs-studies) uses a complete target entered manually. |
+| [Germany](https://www.make-it-in-germany.com/en/visa-residence/types/studying) | Monthly blocked amount multiplied by the required period. Check whether a scholarship or formal commitment is accepted. Verify tuition separately. |
+| [France](https://france-visas.gouv.fr/en/etudiant) | Enter the monthly resources in your instructions and confirm how many months to cover. No default is assumed. The €891.80 example used for testing is not a verified threshold. |
+| [Netherlands](https://ind.nl/en/required-amounts-income-requirements) | Confirm the higher-education study norm and period. The 2026 monthly example is editable. The report also shows the combined amount with unpaid tuition. |
+| [Ireland](https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-fee-paying-private-primary-or-secondary-school/information-on-student-finances/) | Check the short-course monthly amount and cap for courses up to eight months. Longer courses use a first-year living amount. Tuition is tracked separately. |
+
+The other 13 listed destinations use manually entered totals with links to guidance. **Other destination** lets you choose an evidence currency. Use a manually confirmed total for special cases or different evidence periods. A waiver of document submission alone does not mean that the financial requirement is zero. The app does not determine whether a family member may accompany you.
+
+### Worked example
+
+Using fictional figures for a 12-month course in London with no dependants, £18,500 tuition minus £3,000 paid leaves £15,500. Nine months at an illustrative £1,570 gives £14,130 in maintenance. The proof of funds estimate is £29,630. An eligible lowest balance of £14,500 and £4,000 of additional scholarship funding would leave a gap of £11,130.
 
 ## University finder
 
@@ -16,25 +45,26 @@ Check your local consulate and university for current rules, tuition and deadlin
 
 - **Compare offers** keeps 22 independent currency lists. Remove fictional examples before choosing between offers.
 - **Convert total** copies the selected net cost into a separate estimate. Choose the currency you pay in, then request a dated Frankfurter rate or type a bank quote expressed as destination units per source unit. Use Swap currencies to reverse the pair. Budget for fees separately.
-- **Visa & funding** links to guidance and funding resources for 20 countries. Other destination supports manual estimates in any listed currency. Canada’s awards link covers UBC only. Check eligibility and dates at the source. The gap equals required evidence minus available funds, floored at zero. Application and other fees are added separately.
 - **Checklist** saves six milestones on this browser.
 
 ## Privacy and offline use
 
+Proof of funds entries are held in the current page and clear on reload or when you choose Start over. Do not enter bank account numbers, passport numbers or upload statements. Printed reports include entered study and financial details. Keep them private and use fictional examples for public feedback.
+
 Download index.html to use the calculators offline. The page loads Cloudflare Web Analytics when online to measure visits and page performance. It does not send budget entries to analytics. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
 
-## Try it
+## Run locally and compare offers
 
 Open index.html in a modern browser. Alternatively run `python -m http.server 8000` from this folder and visit http://localhost:8000.
 
-1. Choose a currency. USD starts with three fictional examples. Edit or remove all examples before comparing real offers.
+1. Select **Compare offers** and choose a currency. USD starts with three fictional examples. Edit or remove all examples before comparing real offers.
 2. Add a university for each offer. Use current university fee schedules and housing quotes. Convert all amounts to the same currency yourself before entering them.
 3. Include recurring transport and utilities in other monthly costs. Include flights, visa fees, books and insurance in one-time costs if paid once. Avoid double counting.
 4. Choose Print / Save PDF to keep a copy.
 
 First-year cost = tuition + months × (rent + groceries + other monthly costs) + one-time costs − scholarships, with a minimum of zero. For example, 10,000 tuition + 10 × 800 living expenses + 500 fees − 1,200 aid = 17,300. Use only confirmed first-year funding. If your lease runs longer than your stay, budget for the full lease.
 
-Each currency has an independent shortlist. Exchange rates are fetched only on request. Estimates use two decimal places and do not establish visa funding eligibility. Data stays in browser storage, which may be unavailable for local files or cleared in private browsing. Anyone using the same browser profile may see saved plans.
+Each currency has an independent shortlist. Exchange rates are fetched only on request. Estimates use two decimal places and do not establish visa funding eligibility. Shortlists stay in browser storage, which may be unavailable for local files or cleared in private browsing. Anyone using the same browser profile may see saved plans.
 
 ## Contributing
 

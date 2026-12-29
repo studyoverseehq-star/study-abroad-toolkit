@@ -8,7 +8,11 @@ with sync_playwright() as engine:
     page.route("https://static.cloudflareinsights.com/**", lambda r: r.abort())
     page.route('https://toolkit.test/', lambda route: route.fulfill(path=Path(__file__).with_name('index.html')))
     page.goto('https://toolkit.test/')
-    page.set_default_timeout(3000)
+    page.set_default_timeout(7000)
+    errors = []
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    assert page.locator('#funding').is_visible()
+    page.click('[data-view=budget]')
     assert page.locator('article').count() == 3
     assert '29,200' in page.locator('strong').first.inner_text()
     page.select_option('#currency', 'GBP')
@@ -17,18 +21,19 @@ with sync_playwright() as engine:
                              rent=500, food=200, other=100, months=10,
                              fees=500, aid=1200).items():
         page.fill(f'[name="{field}"]', str(value))
-    page.click('form .primary')
+    page.click('#plan .primary')
     page.reload()
+    page.click('[data-view=budget]')
     assert '17,300' in page.locator('strong').inner_text()
     page.set_viewport_size(dict(width=360, height=800))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.get_by_text('Edit costs', exact=True).click()
     page.fill('[name=months]', '13')
-    page.click('form .primary')
+    page.click('#plan .primary')
     assert page.locator('dialog').is_visible()
     page.fill('[name=months]', '12')
     page.fill('[name=aid]', '50000')
-    page.click('form .primary')
+    page.click('#plan .primary')
     assert page.locator('strong').inner_text().endswith('0')
     page.get_by_text('Edit costs', exact=True).click()
     page.on('dialog', lambda d: d.accept())
@@ -53,12 +58,6 @@ with sync_playwright() as engine:
     assert not page.input_value('#rate')
     page.select_option('#quote','USD')
     assert page.input_value('#rate') == '1'
-    page.click('[data-view=funding]')
-    for key,value in zip(['target','available','fee','extras'],['10000','9000','50','12']):
-        page.fill('#'+key,value)
-    assert '1,000' in page.inner_text('#gap') and '62.00' in page.inner_text('#gap')
-    page.select_option('#country','Canada')
-    assert not page.input_value('#target') and 'CAD' in page.inner_text('#unit')
     page.click('[data-view=tasks]')
     assert page.get_by_role("progressbar", name="Application checklist progress").is_visible()
     page.check('#steps input >> nth=0')
@@ -72,10 +71,11 @@ with sync_playwright() as engine:
       school:'Legacy',city:'Lagos',tuition:500,rent:100,food:50,other:0,months:10,fees:0,aid:100
     }]})""")
     page.reload()
+    page.click('[data-view=budget]')
     assert 'Legacy' in page.inner_text('#cards') and '1,900' in page.inner_text('strong')
     assert page.locator("link[rel=canonical]").get_attribute("href") == "https://studyoverseehq-star.github.io/study-abroad-toolkit/"
     assert "Legacy" not in page.get_by_text("Share feedback on GitHub").get_attribute("href")
-    page.click("summary")
+    page.click("#offerFAQ summary")
     assert page.get_by_text("For example, two extra",exact=False).is_visible()
     page.set_viewport_size(dict(width=360,height=800))
     page.click('[data-view=finder]')
@@ -98,15 +98,162 @@ with sync_playwright() as engine:
     assert page.input_value('[name=school]')=='Harvard University'
     for k in ['rent','tuition','food','other']:
         page.fill('[name='+k+']','100')
-    page.click('form .primary')
+    page.click('#plan .primary')
     assert page.locator('#budget').is_visible() and 'Harvard University' in page.inner_text('#cards')
     page.click('[data-view=funding]')
     assert page.locator('#country option').count()==21
-    page.select_option('#country','United States')
-    assert 'USD' in page.inner_text('#unit')
-    page.select_option('#country','Poland')
-    assert 'PLN' in page.inner_text('#unit')
+    page.set_viewport_size(dict(width=1280, height=940))
+
+    def fill(**fields):
+        for field, value in fields.items():
+            page.fill('#'+field, str(value))
+
+    def step():
+        return page.inner_text('.trail [aria-current]')
+
+    def advance(expected):
+        page.click('#forwardPOF')
+        assert step() == expected, (step(), page.evaluate(
+            "[...document.querySelectorAll('#pof :invalid')].map(i=>[i.id,i.validationMessage])"))
+
+    def start(country='UK', months=12, family=0, area=None, date='2026-12-30'):
+        page.click('#resetPOF')
+        page.select_option('#country',country)
+        if area:
+            page.select_option('#area',area)
+        fill(duration=months, family=family, applyOn=date)
+        advance('Costs')
+
+    def fund(**costs):
+        fill(**costs)
+        page.check('#checkedRule')
+        advance('Funding')
+
+    def check_result(total, gap=None):
+        advance('Report')
+        for field, value in (('pTotal',total), ('pGap', gap if gap is not None else total)):
+            actual = ' '.join(page.inner_text('#'+field).split())
+            assert actual == value, (actual, value)
+        assert page.inner_text('#timing') and page.locator('#documents li').count()>=2
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+    # Multi-step validation, privacy and an inclusive 28-day UK statement.
+    advance('Study plans')
+    fill(applyOn='2026-12-30',college='Example College',course='MSc Testing')
+    assert page.locator('#schools option').count()>0
+    advance('Costs')
+    fill(tuitionPOF=18500, paidPOF=19000)
+    page.check('#checkedRule')
+    advance('Costs')
+    assert not page.evaluate("document.querySelector('#paidPOF').validity.valid")
+    fill(paidPOF=3000)
+    advance('Costs')
+    fund(visaFee=550)
+    fill(balance=15000, low=14500, fromDate='2026-11-30', toDate='2026-12-27', awardPOF=4000)
+    assert '29,630' in page.inner_text('#pGap')
+    page.check('#bankOK')
+    page.check('#fundOK')
+    page.select_option('#homeCode','NGN')
+    fill(homeFx=1900)
+    check_result('GBP 29,630.00','GBP 11,130.00')
+    assert '21,147,000' in page.inner_text('#gapHome')
+    assert '28 calendar days' in page.inner_text('#timing')
+    assert '550.00' in page.inner_text('#calculation')
+    assert 'MSc Testing' not in page.evaluate('JSON.stringify(localStorage)') and '?' not in page.url
+    page.emulate_media(media='print')
+    assert page.locator('#calculation').is_visible()
+    assert not page.locator('.pbuttons').is_visible()
+    page.emulate_media(media='screen')
+
+    for first, last, gap in [('2026-12-01','2026-12-27',25630),
+                             ('2026-10-30','2026-11-28',25630),
+                             ('2026-11-02','2026-11-29',11130)]:
+        page.click('#prev')
+        fill(fromDate=first, toDate=last)
+        page.check('#bankOK')
+        check_result('GBP 29,630.00',f'GBP {gap:,.2f}')
+        assert ('Cash excluded' in page.inner_text('#warning')) == (gap==25630)
+
+    start(months=5, family=1, area='Outside London')
+    assert page.input_value('#ruleRate')=='1203'
+    fill(tuitionPOF=5000, paidPOF=1000, housing=2000, prepaid=1600, credit=1600,
+         creditCap=1300, addDep=2500)
+    page.check('#checkedRule')
+    advance('Costs')
+    fund(credit=1200)
+    check_result('GBP 11,315.00')
+
+    # School totals include tuition, fees, approved deductions and dependants once.
+    start('United States')
+    assert page.input_value('#method')=='manual'
+    fund(tuitionPOF=12000, paidPOF=4000, officialTotal=25000, included=15000, housing=8200)
+    fill(sponsorPOF=15000,loanPOF=11000)
+    page.check('#fundOK')
+    check_result('USD 25,000.00','USD 0.00')
+    page.click('.trail button:first-child')
+    fill(family=1)
+    advance('Costs')
+    assert not page.input_value('#officialTotal')
+    page.select_option('#method','rule')
+    fund(ruleRate=5000,insurance=650,addFees=300,prepaid=1200,addDep=4000)
+    check_result('USD 24,950.00')
+
+    start('Canada')
+    assert page.input_value('#ruleRate')=='23448'
+    fund(tuitionPOF=10000, paidPOF=500, travel=1052)
+    check_result('CAD 34,000.00')
+    start('Canada',family=2)
+    assert not page.input_value('#ruleRate')
+    fund(tuitionPOF=9000,travel=2000,ruleRate=35000)
+    check_result('CAD 46,000.00')
+    start('Canada',area='Quebec')
+    assert not page.locator('#ruleRate').is_visible()
+    fund(tuitionPOF=7000,officialTotal=23500)
+    check_result('CAD 23,500.00')
+    start('Canada',date='2027-05-12')
+    assert not page.input_value('#ruleRate')
+
+    start('Germany')
+    fund(tuitionPOF=1000)
+    check_result('EUR 11,904.00')
+    assert '12,904' in page.inner_text('#calculation')
+    start('France')
+    assert not page.input_value('#ruleRate')
+    fund(tuitionPOF=0,ruleRate='891.80')
+    check_result('EUR 10,701.60')
+    start('Netherlands')
+    fund(tuitionPOF=9000)
+    check_result('EUR 13,569.24')
+    assert '22,569.24' in page.inner_text('#calculation')
+    for months, required in [(8,'6,664.00'), (9,'10,000.00')]:
+        start('Ireland',months)
+        fund(tuitionPOF=5000)
+        check_result('EUR '+required)
+
+    start('Poland')
+    fund(tuitionPOF=2000,officialTotal=10000)
+    page.select_option('#bankCode','NGN')
+    fill(balance=500000,bankFx=500)
+    page.select_option('#homeCode','NGN')
+    page.check('#bankOK')
+    check_result('PLN 10,000.00','PLN 9,000.00')
+    assert '4,500,000' in page.inner_text('#gapHome')
+    page.click('#prev')
+    fill(balance=1000000000000,bankFx='0.00000001')
+    advance('Funding')
+    assert not page.evaluate("document.querySelector('#bankFx').validity.valid")
+
+    page.click('#resetPOF')
     page.select_option('#country','Other destination')
     page.select_option('#manualCode','NGN')
-    assert 'NGN' in page.inner_text('#unit') and not page.locator('#visa').is_visible()
+    fill(applyOn='2026-12-30')
+    advance('Costs')
+    fill(tuitionPOF=0, officialTotal=0)
+    page.check('#checkedRule')
+    advance('Costs')
+    page.check('#waiver')
+    fund()
+    check_result('NGN 0.00')
+    assert not errors,errors
+    print('All browser checks passed.')
     browser.close()
