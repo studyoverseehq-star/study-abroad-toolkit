@@ -5,6 +5,7 @@ from shutil import which
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=which('chromium'))
     page = browser.new_page()
+    page.route("https://static.cloudflareinsights.com/**", lambda r: r.abort())
     page.route('https://toolkit.test/', lambda route: route.fulfill(path=Path(__file__).with_name('index.html')))
     page.goto('https://toolkit.test/')
     page.set_default_timeout(3000)
@@ -36,6 +37,10 @@ with sync_playwright() as engine:
     page.select_option('#currency', 'USD')
     page.get_by_text('Convert total',exact=True).first.click()
     assert page.input_value('#amount') == '29200',page.input_value('#amount')
+    assert page.inner_text("#direction") == "NGN per 1 USD"
+    page.click("#swap")
+    assert page.inner_text("#direction") == "USD per 1 NGN"
+    page.click("#swap")
     page.fill('#rate','2')
     assert '58,400' in page.inner_text('#converted')
     page.route('https://api.frankfurter.dev/**', lambda r: r.fulfill(
@@ -55,6 +60,7 @@ with sync_playwright() as engine:
     page.select_option('#country','Canada')
     assert not page.input_value('#target') and 'CAD' in page.inner_text('#unit')
     page.click('[data-view=tasks]')
+    assert page.get_by_role("progressbar", name="Application checklist progress").is_visible()
     page.check('#steps input >> nth=0')
     page.reload()
     page.click('[data-view=tasks]')

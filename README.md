@@ -7,13 +7,13 @@ Compare first-year costs after scholarships, estimate the funding gap for a visa
 ## Planning an offer
 
 - **Compare offers** keeps 21 independent currency lists. Remove fictional examples before choosing between offers.
-- **Convert total** copies the selected net cost into a separate estimate. Choose the currency you pay in, then request a dated Frankfurter rate or type a bank quote expressed as destination units per source unit. Budget for fees separately.
+- **Convert total** copies the selected net cost into a separate estimate. Choose the currency you pay in, then request a dated Frankfurter rate or type a bank quote expressed as destination units per source unit. Use Swap currencies to reverse the pair. Budget for fees separately.
 - **Visa & funding** links to UK, Canadian and Australian guidance and scholarship sources. Canada’s awards link covers UBC only. Check eligibility and dates at the source. The gap equals required evidence minus available funds, floored at zero. Application and other fees are added separately.
 - **Checklist** saves six milestones on this browser.
 
 ## Privacy and offline use
 
-Download index.html to use the calculators offline. No analytics or runtime dependencies. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
+Download index.html to use the calculators offline. The page loads Cloudflare Web Analytics when online to measure visits and page performance. It does not send budget entries to analytics. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
 
 ## Try it
 
@@ -26,7 +26,7 @@ Open index.html in a modern browser. Alternatively run `python -m http.server 80
 
 First-year cost = tuition + months × (rent + groceries + other monthly costs) + one-time costs − scholarships, with a minimum of zero. For example, 10,000 tuition + 10 × 800 living expenses + 500 fees − 1,200 aid = 17,300. Use only confirmed first-year funding. If your lease runs longer than your stay, budget for the full lease.
 
-Each currency has an independent shortlist. No exchange rates are fetched. Estimates use two decimal places and do not establish visa funding eligibility. Data stays in browser storage, which may be unavailable for local files or cleared in private browsing. Anyone using the same browser profile may see saved plans.
+Each currency has an independent shortlist. Exchange rates are fetched only on request. Estimates use two decimal places and do not establish visa funding eligibility. Data stays in browser storage, which may be unavailable for local files or cleared in private browsing. Anyone using the same browser profile may see saved plans.
 
 ## Contributing
 
