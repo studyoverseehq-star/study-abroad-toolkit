@@ -21,7 +21,7 @@ with sync_playwright() as engine:
     assert '17,300' in page.locator('strong').inner_text()
     page.set_viewport_size(dict(width=360, height=800))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    page.click('article button')
+    page.get_by_text('Edit costs', exact=True).click()
     page.fill('[name=months]', '13')
     page.click('form .primary')
     assert page.locator('dialog').is_visible()
@@ -29,8 +29,42 @@ with sync_playwright() as engine:
     page.fill('[name=aid]', '50000')
     page.click('form .primary')
     assert page.locator('strong').inner_text().endswith('0')
-    page.click('article button')
+    page.get_by_text('Edit costs', exact=True).click()
     page.on('dialog', lambda d: d.accept())
     page.click('#remove')
     assert page.locator('article').count() == 0
+    page.select_option('#currency', 'USD')
+    page.get_by_text('Convert total',exact=True).first.click()
+    assert page.input_value('#amount') == '29200',page.input_value('#amount')
+    page.fill('#rate','2')
+    assert '58,400' in page.inner_text('#converted')
+    page.route('https://api.frankfurter.dev/**', lambda r: r.fulfill(
+        json=dict(base='USD',quote='NGN',rate=3,date='2026-01-01')))
+    page.click('#fetchRate')
+    page.get_by_text('87,600',exact=False).wait_for()
+    page.route('https://api.frankfurter.dev/**', lambda r: r.abort())
+    page.click('#fetchRate')
+    page.get_by_text('Rate unavailable',exact=False).wait_for()
+    assert not page.input_value('#rate')
+    page.select_option('#quote','USD')
+    assert page.input_value('#rate') == '1'
+    page.click('[data-view=funding]')
+    for key,value in zip(['target','available','fee','extras'],['10000','9000','50','12']):
+        page.fill('#'+key,value)
+    assert '1,000' in page.inner_text('#gap') and '62.00' in page.inner_text('#gap')
+    page.select_option('#country','Canada')
+    assert not page.input_value('#target') and 'CAD' in page.inner_text('#unit')
+    page.click('[data-view=tasks]')
+    page.check('#steps input >> nth=0')
+    page.reload()
+    page.click('[data-view=tasks]')
+    assert '1 of 6' in page.inner_text('#count')
+    for view in ['tasks','budget','exchange','funding']:
+        page.click('[data-view='+view+']')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), view
+    page.evaluate("""localStorage.studyPlans1=JSON.stringify({USD:[{
+      school:'Legacy',city:'Lagos',tuition:500,rent:100,food:50,other:0,months:10,fees:0,aid:100
+    }]})""")
+    page.reload()
+    assert 'Legacy' in page.inner_text('#cards') and '1,900' in page.inner_text('strong')
     browser.close()

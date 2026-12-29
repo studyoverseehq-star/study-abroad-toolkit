@@ -41,9 +41,72 @@ footer{padding:26px 0}
 @media(max-width:940px){svg{display:none}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}article{padding:18px}}
 @media print{button,svg{display:none}article{break-inside:avoid}section,section p,small{background:white;color:black;padding:0}}
+[hidden]{display:none!important}
+#menu{display:flex;gap:6px;background:#e7ece2;border-radius:16px;padding:6px;margin-bottom:22px;flex-wrap:wrap}
+#menu button{flex:1;border:0;background:transparent;padding:12px 4px}
+#menu button[aria-pressed=true]{background:#103e36;color:white}
+#menu button:hover{box-shadow:inset 0 0 0 1px #669480}
+.panel{padding:clamp(20px,5vw,52px);background:white;border-radius:24px;border:1px solid #dae3d8}
+.panel small,a{color:#14644c}
+.panel h2{font:normal clamp(32px,4vw,48px) Georgia;letter-spacing:-1px}
+.panel p{max-width:66ch;margin:18px 0}
+.panel select{display:block;width:100%;margin-top:4px}
+.panel output{display:block;background:#edf6dc;border-radius:14px;padding:18px;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#steps label{display:flex;align-items:center;gap:14px;border-bottom:1px solid #dde5dc;padding:16px 0;font-size:16px}
+#steps input{width:20px;height:20px;flex:none}
+input,progress{accent-color:#14644c}
+progress{width:100%;margin:16px 0}
+@media(max-width:680px){#menu button{flex-basis:46%;font-size:14px}}
+@media print{#menu{display:none}}
 </style>
 <header><b>✦ StudyOversee</b><button onclick="print()">Print / Save PDF</button></header>
-<main>
+<main><div id="menu" aria-label="Planning tools">
+<button data-view="budget">Compare offers</button>
+<button data-view="exchange">Exchange rates</button>
+<button data-view="funding">Visa & funding</button>
+<button data-view="tasks">Checklist</button>
+</div>
+<div id="exchange" class="panel" hidden>
+<small>02 / Currency converter</small>
+<h2>What does it cost in your currency?</h2>
+<p>Use a published reference rate or enter a bank quote. Your shortlist stays in its original currency.</p>
+<div class="grid">
+<label>Amount<input id="amount" type="number" min="0" step="any" value="1000"></label>
+<label>From<select id="base"></select></label>
+<label>To<select id="quote"></select></label>
+<label>Rate per source unit<input id="rate" type="number" min="0" step="any"></label>
+</div>
+<button id="fetchRate" class="primary">Get latest rate</button>
+<p class="note" id="source" role="status">Frankfurter receives the currency pair when you request a rate. Bank fees may apply.</p>
+<output id="converted"></output>
+</div>
+<div id="funding" class="panel" hidden>
+<small>03 / Destination guide</small>
+<h2>Plan your visa budget</h2>
+<label>Destination<select id="country"><option>UK</option><option>Canada</option><option>Australia</option></select></label>
+<p id="advice"></p>
+<div class="row"><a id="visa">Official visa guidance ↗</a><a id="award"></a></div>
+<p class="note">Check current eligibility, deadlines and required evidence directly with each provider. Scholarship availability varies.</p>
+<h3 id="unit"></h3>
+<p>Enter the full financial evidence target from official guidance, including applicable tuition and dependant costs. Enter zero where appropriate.</p>
+<form id="funds" class="grid">
+<label>Required evidence<input id="target"></label>
+<label>Eligible funds available<input id="available"></label>
+<label>Visa application fee<input id="fee"></label>
+<label>Other fees and medical costs<input id="extras"></label>
+</form>
+<output id="gap"></output>
+<p class="note">Fees are shown separately to avoid double counting. This estimate cannot determine visa eligibility. Figures clear when you switch countries.</p>
+</div>
+<div id="tasks" class="panel" hidden>
+<small>04 / Application checklist</small>
+<h2>Before you travel</h2>
+<progress id="progress" max="6"></progress> <output id="count"></output>
+<div id="steps"></div>
+<p class="note">One checklist for this browser. Verify deadlines and requirements for your destination.</p>
+</div>
+<div id="budget">
+
 <section>
 <svg viewBox="0 0 360 270" fill="none" aria-hidden="true">
 <g transform="rotate(22 180 135)" stroke="#79b79d" stroke-width="1.4">
@@ -63,7 +126,7 @@ footer{padding:26px 0}
 <nav><h2>Your shortlist</h2><label>Compare in <select id="currency"></select></label></nav>
 <p class="note" id="hint"></p>
 <div id="cards"></div>
-<footer id="status">Plans are saved in this browser when storage is available. Use official fee quotes and current exchange rates. Estimates exclude future price changes.</footer>
+</div><footer id="status">Plans are saved in this browser when storage is available. Use official fee quotes and current exchange rates. Estimates exclude future price changes.</footer>
 </main>
 <dialog id="editor"><form id="plan">
 <div class="row"><h2 id="title"></h2><button type="button" onclick="editor.close()" aria-label="Close">×</button></div>
@@ -103,7 +166,7 @@ function costs(p){
 function render(){
  const entries=list(), totals=entries.map(p=>costs(p).total)
  cards.replaceChildren()
- get('hint').textContent=(entries.some(p=>p.sample)?'Examples are fictional. Edit them to enter your own figures. ':'')+'Each currency has a separate shortlist. No automatic conversion.'
+ get('hint').textContent=(entries.some(p=>p.sample)?'Examples are fictional. Edit them to enter your own figures. ':'')+'Each currency has a separate shortlist. Use Convert total for a separate estimate.'
  if(!entries.length)cards.textContent='Add your first university to start comparing in '+currency.value+'.'
  entries.forEach((p,i)=>{
   const {parts,gross,total}=costs(p)
@@ -111,7 +174,7 @@ function render(){
   card.innerHTML='<div class="row"><span class="tag"></span></div><h3></h3><p></p><strong></strong><div class="note">First year after aid</div><div class="bar"></div>'
   const find=s=>card.querySelector(s)
   find('.tag').textContent=p.sample?'Example':'My plan'
-  if(entries.length>1&&total===Math.min(...totals))find('.row').insertAdjacentHTML('beforeend','<span class="tag best">Lowest cost</span>')
+  if(entries.length>1&&total===Math.min(...totals)&&!entries.some(e=>!!e.sample!==!!p.sample))find('.row').insertAdjacentHTML('beforeend','<span class="tag best">Lowest cost</span>')
   find('h3').textContent=p.school
   find('p').textContent=p.city+' · '+p.months+' months'
   find('strong').textContent=money(total)
@@ -126,6 +189,16 @@ function render(){
   button.textContent='Edit costs'
   button.onclick=()=>edit(i)
   card.append(button)
+  const convertButton=document.createElement('button')
+  convertButton.textContent='Convert total'
+  convertButton.onclick=()=>{
+   base.value=currency.value
+   amount.value=total
+   resetPair()
+   show('exchange')
+   quote.focus()
+  }
+  card.append(convertButton)
   cards.append(card)
  })
  try{localStorage.setItem('studyPlans1',JSON.stringify(plans));localStorage.setItem('studyCurrency',currency.value)}
@@ -154,4 +227,101 @@ get('remove').onclick=()=>{
 get('add').onclick=()=>edit(-1)
 currency.onchange=render
 render()
+function show(view){
+ for(const button of get('menu').children){
+  const active=button.dataset.view===view
+  get(button.dataset.view).hidden=!active
+  button.setAttribute('aria-pressed',active)
+ }
+}
+for(const button of get('menu').children)button.onclick=()=>show(button.dataset.view)
+show('budget')
+
+const base=get('base'),quote=get('quote'),rate=get('rate'),amount=get('amount')
+for(const select of [base,quote])select.innerHTML=currency.innerHTML
+quote.value='NGN'
+let requestId=0
+const format=(value,code)=>value.toLocaleString('en-US',{style:'currency',currency:code,currencyDisplay:'code'})
+function convert(){
+ const value=amount.valueAsNumber*rate.valueAsNumber
+ get('converted').textContent=Number.isFinite(value)&&rate.valueAsNumber>0&&amount.valueAsNumber>=0?
+ format(value,quote.value):'Enter an amount and a positive exchange rate.'
+}
+function resetPair(){
+ requestId++
+ rate.value=base.value===quote.value?1:''
+ get('source').textContent='Request a reference rate from Frankfurter or enter your own quote.'
+ convert()
+}
+base.onchange=quote.onchange=resetPair
+amount.oninput=convert
+rate.oninput=()=>{
+ requestId++
+ get('source').textContent='Manual rate'
+ convert()
+}
+get('fetchRate').onclick=async()=>{
+ resetPair()
+ if(base.value===quote.value)return
+ const id=requestId
+ get('source').textContent='Looking up rate…'
+ try{
+  const response=await fetch('https://api.frankfurter.dev/v2/rate/'+base.value+'/'+quote.value,{signal:AbortSignal.timeout(9000),referrerPolicy:'no-referrer'})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  if(id!==requestId)return
+  if(data.base!==base.value||data.quote!==quote.value||!Number.isFinite(data.rate)||data.rate<=0||!data.date)throw Error()
+  rate.value=data.rate
+  get('source').textContent='Frankfurter reference rate • '+data.date+' • Check the date before budgeting.'
+  convert()
+ }catch{
+  if(id===requestId)get('source').textContent='Rate unavailable. Enter a bank quote manually.'
+ }
+}
+convert()
+const guides={
+ UK:['GBP','Check whether the London rate applies and how long funds must be held.','https://www.gov.uk/student-visa/money','Chevening scholarships','https://www.chevening.org/scholarships/'],
+ Canada:['CAD','Check rules for your application date and family size. Quebec has separate requirements.','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html','UBC international awards','https://you.ubc.ca/financial-planning/scholarships-awards-international-students/'],
+ Australia:['AUD','Check travel expenses, living costs and any schooling costs for accompanying children.','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500','Study Australia scholarships','https://www.studyaustralia.gov.au/en/plan-your-studies/scholarships']
+}
+const funds=get('funds')
+for(const field of funds.elements)Object.assign(field,{type:'number',min:0,max:1e12,step:0.01,required:true})
+function estimate(){
+ const code=guides[get('country').value][0]
+ const [target,available,fee,extra]=Array.from(funds.elements,x=>Math.round(x.valueAsNumber*100))
+ get('gap').textContent=funds.checkValidity()?
+ 'Funding gap '+format(Math.max(0,target-available)/100,code)+' · Fees '+format((fee+extra)/100,code):
+ 'Fill in all four amounts to see your funding gap and fees.'
+}
+funds.oninput=estimate
+function destination(){
+ const [code,tip,link,name,url]=guides[get('country').value]
+ get('advice').textContent=tip
+ get('unit').textContent='Funds and fees in '+code
+ get('visa').href=link
+ get('award').href=url
+ get('award').textContent=name+' ↗'
+ funds.reset()
+ estimate()
+}
+get('country').onchange=destination
+destination()
+const tasks=['Confirm course requirements and deadlines','Request tuition and housing quotes','Check scholarship eligibility and closing dates','Compare offers and confirm your funding','Check visa documents and evidence dates','Arrange insurance, travel and accommodation']
+function countTasks(){
+ const done=get('steps').querySelectorAll(':checked').length
+ get('progress').value=done
+ get('count').textContent=done+' of '+tasks.length+' complete'
+}
+tasks.forEach((text,i)=>{
+ const label=document.createElement('label'),box=document.createElement('input')
+ box.type='checkbox'
+ try{box.checked=localStorage.getItem('studyTask'+i)==='true'}catch{}
+ box.onchange=()=>{
+  countTasks()
+  try{localStorage.setItem('studyTask'+i,box.checked)}catch{get('status').textContent='Checklist storage unavailable.'}
+ }
+ label.append(box,text)
+ get('steps').append(label)
+})
+countTasks()
 </script></html>

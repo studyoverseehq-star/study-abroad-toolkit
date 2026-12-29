@@ -1,6 +1,19 @@
 # Study Abroad Toolkit
 
-A first-year university budget comparison tool for international students, prepared for [studyoverseehq-star](https://github.com/studyoverseehq-star). Runs offline with no external libraries or analytics.
+[Open the planner](https://studyoverseehq-star.github.io/study-abroad-toolkit/) · [Report a bug](https://github.com/studyoverseehq-star/study-abroad-toolkit/issues)
+
+Compare first-year costs after scholarships, estimate the funding gap for a visa, and keep track of applications. Free to use without registration.
+
+## Planning an offer
+
+- **Compare offers** keeps 21 independent currency lists. Remove fictional examples before choosing between offers.
+- **Convert total** copies the selected net cost into a separate estimate. Choose the currency you pay in, then request a dated Frankfurter rate or type a bank quote expressed as destination units per source unit. Budget for fees separately.
+- **Visa & funding** links to UK, Canadian and Australian guidance and scholarship sources. Canada’s awards link covers UBC only. Check eligibility and dates at the source. The gap equals required evidence minus available funds, floored at zero. Application and other fees are added separately.
+- **Checklist** saves six milestones on this browser.
+
+## Privacy and offline use
+
+Download index.html to use the calculators offline. No analytics or runtime dependencies. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
 
 ## Try it
 
@@ -15,13 +28,6 @@ First-year cost = tuition + months × (rent + groceries + other monthly costs) +
 
 Each currency has an independent shortlist. No exchange rates are fetched. Estimates use two decimal places and do not establish visa funding eligibility. Data stays in browser storage, which may be unavailable for local files or cleared in private browsing. Anyone using the same browser profile may see saved plans.
 
-## Publish on GitHub Pages
-
-1. Sign in to GitHub as studyoverseehq-star and create a public repository named study-abroad-toolkit.
-2. Extract the ZIP. Choose **uploading an existing file** on the empty repository page. Upload the files inside the extracted folder, keeping index.html at the repository root. Commit to main.
-3. Under **Settings → Pages**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
-4. Once deployment finishes, use **Visit site** and test a comparison. Add the live link to the repository's About section.
-
 ## Contributing
 
 Open an issue with steps to reproduce and fictional budget data. For changes, fork the project, edit index.html, and submit a pull request with test results. Keep the app usable offline and test narrow screens.
@@ -31,3 +37,7 @@ For browser tests with Python 3, run `python -m pip install playwright`, `python
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+## Project information
+
+[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Conduct](CODE_OF_CONDUCT.md)
