@@ -11,7 +11,7 @@ Estimate the money you need to document for a student visa. See the amount you c
 1. **Study plans** — Choose the destination, course length, number of accompanying dependants and planned application date. Enter a university from the suggestions or type its name. Programme, campus, nationality and residence are optional report details. The calculator does not infer exemptions from them.
 2. **Costs** — Enter tuition for the relevant period, recognised payments, accommodation and any required extras. Check the editable figures. When using an official total, enter the complete target after recognised payments and before the funding entered in the next step. Do not deduct an award twice.
 3. **Funding** — Enter one account balance, account holder category, dates and currency. Enter additional eligible sponsorship, awards and approved loans separately. Confirm which funds qualify. The app excludes unconfirmed sources. If currencies differ, enter units of the bank or home currency for one unit of the required currency. Use the quote and valuation date your authority requires.
-4. **Report** — Review tuition still due, maintenance, total proof of funds, eligible funding, the gap and any home-currency equivalents. Check the bank evidence and document list. Use **Print / Save PDF** for a private copy.
+4. **Report** — Review tuition still due, maintenance, total proof of funds, eligible funding, the gap and any home-currency equivalents. Check the bank evidence and document list. Use **Download PDF** for an A4 report generated in your browser. Choose **Print** if you prefer to use the browser’s print dialogue.
 
 The gap is the required proof of funds minus eligible funding, with a minimum of zero. Paid tuition reduces the unpaid balance. Each destination determines which costs contribute to the proof of funds. Application and medical fees entered separately are outside the target.
 
@@ -49,9 +49,19 @@ Check your local consulate and university for current rules, tuition and deadlin
 
 ## Privacy and offline use
 
-Proof of funds entries are held in the current page and clear on reload or when you choose Start over. Do not enter bank account numbers, passport numbers or upload statements. Printed reports include entered study and financial details. Keep them private and use fictional examples for public feedback.
+Proof of funds entries are held in the current page and clear on reload or when you choose Start over. Do not enter bank account numbers, passport numbers or upload statements. Downloaded and printed reports include entered study and financial details. Keep them private and use fictional examples for public feedback.
 
-Download index.html to use the calculators offline. The page loads Cloudflare Web Analytics when online to measure visits and page performance. It does not send budget entries to analytics. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
+Download index.html to use the calculators offline. On the published site, Cloudflare Web Analytics measures visits and page performance. Files opened locally do not load that beacon. Budget entries stay out of analytics. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
+
+### Optional usage counts and feedback
+
+On the official site, if the counter is connected, choose **Share usage** or **No thanks**. You can change your choice in the footer. The browser stores that preference locally. The calculator and PDF export work either way. Global Privacy Control or Do Not Track disables optional counts and the Cloudflare Web Analytics beacon. The usage choice applies to the additional counts only.
+
+- Opting in sends a fixed action code when you use a tool, finish a report or request a PDF. The report code includes the study destination, such as `complete.GB`. We count one report per plan and one use of each tool per page load. PDF requests count browser download attempts. A completed save cannot be confirmed.
+- **Feedback** lets you send a Yes, Partly or No answer independently of usage sharing. The button confirms receipt only after the counter accepts your answer. A GitHub issue is public and separate from this rating.
+- Our counter stores only daily UTC totals by action in Cloudflare D1. It removes records older than the latest 90 calendar days on the next read or write. We send no names, institutions, bank details, application dates, amounts, PDF contents or personal identifiers in these events. Cloudflare processes ordinary network metadata, including IP addresses. These figures count actions and may include repeat use or automated requests.
+
+The official site reads an optional `usage.json` containing only the public Worker origin. No dashboard keys belong in this repository. Local copies and forks do not send these counts to StudyOversee. The public GitHub feedback link remains available when the counter is unconfigured.
 
 ## Run locally and compare offers
 

@@ -30,7 +30,7 @@ with sync_playwright() as engine:
     page.get_by_text('Edit costs', exact=True).click()
     page.fill('[name=months]', '13')
     page.click('#plan .primary')
-    assert page.locator('dialog').is_visible()
+    assert page.locator('#editor').is_visible()
     page.fill('[name=months]', '12')
     page.fill('[name=aid]', '50000')
     page.click('#plan .primary')
@@ -270,3 +270,158 @@ with sync_playwright() as engine:
     assert not errors,errors
     print('All browser checks passed.')
     browser.close()
+
+
+
+# Test the deployed URL and cross-origin Worker entirely through mock routes.
+def check_usage_and_exports():
+    from collections import Counter
+    from playwright.sync_api import expect
+
+    site = 'https://studyoverseehq-star.github.io'
+    start_url = site + '/study-abroad-toolkit/'
+    worker = 'https://usage.example.workers.dev'
+    source = Path(__file__).with_name('index.html')
+    events, unexpected, errors = [], [], []
+    settings = {'worker': worker}
+    feedback_status = 503
+
+    def intercept(route):
+        req = route.request
+        if req.url == start_url:
+            return route.fulfill(path=source)
+        if req.url == start_url + 'usage.json':
+            return route.fulfill(json=settings)
+        if req.url == worker + '/event':
+            cors = {'Access-Control-Allow-Origin': site}
+            if req.method == 'OPTIONS':
+                return route.fulfill(status=204, headers={
+                    **cors, 'Access-Control-Allow-Methods': 'POST',
+                    'Access-Control-Allow-Headers': 'content-type'})
+            body = req.post_data or ''
+            events.append((body, req.method, req.all_headers()))
+            status = feedback_status if body.startswith('feedback.') else 204
+            return route.fulfill(status=status, headers=cors)
+        if req.url != 'https://static.cloudflareinsights.com/beacon.min.js':
+            unexpected.append(req.url)
+        route.abort()
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=which('chromium'))
+        p = browser.new_page(viewport={'width': 390, 'height': 844}, service_workers='block')
+        p.set_default_timeout(8000)
+        p.route('**/*', intercept)
+        p.on('pageerror', lambda err: errors.append(str(err)))
+        p.on('dialog', lambda dialog: dialog.accept())
+
+        def check_events(*expected):
+            p.wait_for_load_state('networkidle')
+            assert not unexpected and not errors, (unexpected, errors)
+            actual = Counter(body for body, _, _ in events)
+            assert actual == Counter(expected), actual
+            for _, method, headers in events:
+                assert method == 'POST' and headers.get('origin') == site
+                assert headers.get('content-type', '').startswith('text/plain')
+                assert not {'authorization', 'cookie', 'referer'} & headers.keys()
+
+        def report():
+            p.select_option('#country', 'Canada')
+            p.fill('#applyOn', '2026-10-12')
+            p.fill('#college', 'Fictional College')
+            p.fill('#course', 'Example Programme')
+            p.click('#forwardPOF')
+            p.fill('#tuitionPOF', '19876')
+            p.fill('#travel', '812')
+            p.check('#checkedRule')
+            p.click('#forwardPOF')
+            p.fill('#balance', '12345')
+            p.check('#bankOK')
+            p.click('#forwardPOF')
+            expect(p.locator('#calculation')).to_be_visible()
+
+        def download():
+            with p.expect_download(timeout=15000) as saved:
+                p.click('#downloadReport')
+            assert saved.value.suggested_filename.lower().endswith('.pdf')
+            pdf = saved.value.path().read_bytes()
+            assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf[-128:]
+
+        p.goto(start_url)
+        expect(p.locator('#usagePrompt')).to_be_visible()
+        p.click('[data-view=finder]')
+        p.fill('#query', 'Example before consent')
+        p.click('#shareNo')
+        p.reload()
+        expect(p.locator('#rateTop')).to_be_visible()
+        assert p.locator('#usagePrompt').is_hidden()
+        report()
+        download()
+        check_events()
+
+        # Feedback is independent of analytics, and a failed request cannot show a receipt.
+        p.click('#rateTop')
+        p.check('#rating input[value=partly]')
+        check_events()
+        p.click('#sendRating')
+        expect(p.locator('#ratingStatus.failed')).to_be_visible()
+        expect(p.locator('#sendRating')).to_be_enabled()
+        check_events('feedback.partly')
+        feedback_status = 204
+        p.click('#sendRating')
+        expect(p.locator('#ratingForm')).to_be_hidden()
+        expect(p.locator('#rateTitle')).to_have_text('Feedback received')
+        check_events('feedback.partly', 'feedback.partly')
+        p.click('#closeRating')
+
+        p.click('#privacyChoice')
+        p.click('#shareYes')
+        p.reload()
+        expect(p.locator('#rateTop')).to_be_visible()
+        events.clear()
+        p.click('#forwardPOF')  # A missing application date blocks the report.
+        assert p.locator('#applyOn').is_visible()
+        assert not any(body.startswith('complete.') for body, _, _ in events)
+        report()
+        p.click('#prev')
+        p.click('#forwardPOF')
+        download()
+        expected = ['tool.funding', 'complete.CA', 'pdf']
+        check_events(*expected)
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert 'Fictional College' not in p.evaluate('JSON.stringify(localStorage)')
+
+        # Fresh plans count separately, but tool activity counts once per page.
+        p.click('#resetPOF')
+        report()
+        p.click('[data-view=finder]')
+        p.fill('#query', 'University')
+        p.fill('#query', 'College')
+        p.click('[data-view=exchange]')
+        p.fill('#rate', '2.75')
+        p.click('[data-view=budget]')
+        p.click('#add')
+        p.keyboard.press('Escape')
+        p.click('[data-view=tasks]')
+        p.check('#steps input >> nth=0')
+        p.check('#steps input >> nth=1')
+        expected.extend(['complete.CA', 'tool.finder', 'tool.exchange', 'tool.budget', 'tool.tasks'])
+        check_events(*expected)
+
+        # GPC overrides an existing opt-in. Missing or invalid settings leave the calculator usable.
+        p.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', {value:true})")
+        p.reload()
+        expect(p.locator('#rateTop')).to_be_visible()
+        assert p.locator('#usagePrompt').is_hidden()
+        p.click('[data-view=finder]')
+        p.fill('#query', 'Any school')
+        check_events(*expected)
+        settings['worker'] = 'https://example.invalid'
+        p.reload(wait_until='networkidle')
+        assert p.locator('#rateTop').is_hidden() and p.locator('#publicFeedback').is_visible()
+        report()
+        check_events(*expected)
+        browser.close()
+    print('Optional usage, privacy, feedback and PDF checks passed.')
+
+
+check_usage_and_exports()

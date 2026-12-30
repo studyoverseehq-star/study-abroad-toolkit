@@ -1,5 +1,12 @@
 # Changes
 
+## 4.1.0
+
+- Generate a proof of funds PDF on the device, including the calculation, document checklist, evidence notes and links to official sources. Browser printing remains available.
+- Add optional daily counts of completed reports by destination, tool use and PDF requests. The calculator works without a connection to the counter.
+- Add three feedback choices with confirmation of receipt when the feedback service is configured. Keep the public GitHub issue route for bug reports.
+- Add browser tests for privacy choices, counting rules, feedback failures and PDF output. The calculation rules and reference amounts from 4.0.1 are unchanged.
+
 ## 4.0.1
 
 - Corrects the Canadian bank evidence example to six months of statements with documented income sources. IRCC also accepts other types of evidence.
