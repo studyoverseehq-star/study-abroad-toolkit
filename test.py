@@ -5,7 +5,7 @@ from shutil import which
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=which('chromium'))
     page = browser.new_page()
-    page.route("https://static.cloudflareinsights.com/**", lambda r: r.abort())
+    page.route("**/*", lambda r: r.abort())  # All network traffic is mocked.
     page.route('https://toolkit.test/', lambda route: route.fulfill(path=Path(__file__).with_name('index.html')))
     page.goto('https://toolkit.test/')
     page.set_default_timeout(7000)
@@ -282,7 +282,7 @@ def check_usage_and_exports():
     start_url = site + '/study-abroad-toolkit/'
     worker = 'https://usage.example.workers.dev'
     source = Path(__file__).with_name('index.html')
-    events, unexpected, errors = [], [], []
+    events, unexpected, errors, beacons = [], [], [], []
     settings = {'worker': worker}
     feedback_status = 503
 
@@ -302,7 +302,9 @@ def check_usage_and_exports():
             events.append((body, req.method, req.all_headers()))
             status = feedback_status if body.startswith('feedback.') else 204
             return route.fulfill(status=status, headers=cors)
-        if req.url != 'https://static.cloudflareinsights.com/beacon.min.js':
+        if req.url == 'https://static.cloudflareinsights.com/beacon.min.js':
+            beacons.append(req.url)
+        else:
             unexpected.append(req.url)
         route.abort()
 
@@ -311,10 +313,25 @@ def check_usage_and_exports():
         p = browser.new_page(viewport={'width': 390, 'height': 844}, service_workers='block')
         p.set_default_timeout(8000)
         p.route('**/*', intercept)
+        # Wait for fetches started by an interaction even after networkidle has fired.
+        p.add_init_script('''
+          const originalFetch = window.fetch
+          window.inFlight = 0
+          window.fetch = async (...args) => {
+            window.inFlight++
+            try {
+              if (window.name === 'slow' && args[0] === './usage.json') {
+                await new Promise(resolve => { window.releaseConfig = resolve })
+              }
+              return await originalFetch(...args)
+            } finally { window.inFlight-- }
+          }
+        ''')
         p.on('pageerror', lambda err: errors.append(str(err)))
         p.on('dialog', lambda dialog: dialog.accept())
 
         def check_events(*expected):
+            p.wait_for_function('window.inFlight === 0')
             p.wait_for_load_state('networkidle')
             assert not unexpected and not errors, (unexpected, errors)
             actual = Counter(body for body, _, _ in events)
@@ -346,38 +363,15 @@ def check_usage_and_exports():
             pdf = saved.value.path().read_bytes()
             assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf[-128:]
 
+        pref = 'studyoversee.optional-counts.v1'
+        toggle = p.locator('#privacyChoice')
+
+        # Fresh visitors never have to accept a prompt. No preference gets written.
         p.goto(start_url)
-        expect(p.locator('#usagePrompt')).to_be_visible()
-        p.click('[data-view=finder]')
-        p.fill('#query', 'Example before consent')
-        p.click('#shareNo')
-        p.reload()
-        expect(p.locator('#rateTop')).to_be_visible()
-        assert p.locator('#usagePrompt').is_hidden()
-        report()
-        download()
+        expect(toggle).to_be_visible()
+        expect(toggle).to_have_attribute('aria-pressed', 'true')
+        assert not p.locator('#usagePrompt,#shareYes,#shareNo').count()
         check_events()
-
-        # Feedback is independent of analytics, and a failed request cannot show a receipt.
-        p.click('#rateTop')
-        p.check('#rating input[value=partly]')
-        check_events()
-        p.click('#sendRating')
-        expect(p.locator('#ratingStatus.failed')).to_be_visible()
-        expect(p.locator('#sendRating')).to_be_enabled()
-        check_events('feedback.partly')
-        feedback_status = 204
-        p.click('#sendRating')
-        expect(p.locator('#ratingForm')).to_be_hidden()
-        expect(p.locator('#rateTitle')).to_have_text('Feedback received')
-        check_events('feedback.partly', 'feedback.partly')
-        p.click('#closeRating')
-
-        p.click('#privacyChoice')
-        p.click('#shareYes')
-        p.reload()
-        expect(p.locator('#rateTop')).to_be_visible()
-        events.clear()
         p.click('#forwardPOF')  # A missing application date blocks the report.
         assert p.locator('#applyOn').is_visible()
         assert not any(body.startswith('complete.') for body, _, _ in events)
@@ -407,21 +401,101 @@ def check_usage_and_exports():
         expected.extend(['complete.CA', 'tool.finder', 'tool.exchange', 'tool.budget', 'tool.tasks'])
         check_events(*expected)
 
-        # GPC overrides an existing opt-in. Missing or invalid settings leave the calculator usable.
-        p.add_init_script("Object.defineProperty(navigator, 'globalPrivacyControl', {value:true})")
+        assert p.evaluate('k => localStorage.getItem(k)', pref) is None
+
+        # Turning off the counter works immediately and stays off across visits.
+        events.clear()
+        toggle.click()
+        expect(toggle).to_have_attribute('aria-pressed', 'false')
+        assert p.evaluate('k => localStorage.getItem(k)', pref) == 'no'
+        p.click('[data-view=funding]')
+        download()
+        check_events()
         p.reload()
         expect(p.locator('#rateTop')).to_be_visible()
-        assert p.locator('#usagePrompt').is_hidden()
+        expect(toggle).to_have_attribute('aria-pressed', 'false')
+        report()
+        download()
+        check_events()
+
+        # Feedback is independent of analytics, and a failed request cannot show a receipt.
+        p.click('#rateTop')
+        p.check('#rating input[value=partly]')
+        check_events()
+        p.click('#sendRating')
+        expect(p.locator('#ratingStatus.failed')).to_be_visible()
+        expect(p.locator('#sendRating')).to_be_enabled()
+        check_events('feedback.partly')
+        feedback_status = 204
+        p.click('#sendRating')
+        expect(p.locator('#ratingForm')).to_be_hidden()
+        expect(p.locator('#rateTitle')).to_have_text('Feedback received')
+        check_events('feedback.partly', 'feedback.partly')
+        p.click('#closeRating')
+
+        events.clear()
+        toggle.click()
+        expect(toggle).to_have_attribute('aria-pressed', 'true')
         p.click('[data-view=finder]')
-        p.fill('#query', 'Any school')
-        check_events(*expected)
+        p.fill('#query', 'Example search')
+        check_events('tool.finder')
+
+        # Preferences from the earlier consent prompt are honoured.
+        for value, enabled in [('no', False), ('yes', True)]:
+            events.clear()
+            beacons.clear()
+            p.evaluate('([k,v]) => localStorage.setItem(k,v)', [pref, value])
+            p.reload()
+            expect(toggle).to_have_attribute('aria-pressed', str(enabled).lower())
+            p.click('[data-view=finder]')
+            p.fill('#query', 'Any school')
+            check_events(*(['tool.finder'] if enabled else []))
+            assert bool(beacons) == enabled
+
+        # Test each browser signal independently against an existing yes preference.
+        events.clear()
+        p.add_init_script('''
+          if (window.name === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', {value:true})
+          if (window.name === 'dnt') Object.defineProperty(navigator, 'doNotTrack', {value:'1'})
+        ''')
+        for signal in ('gpc', 'dnt'):
+            beacons.clear()
+            p.evaluate('s => {window.name = s}', signal)
+            p.reload()
+            expect(p.locator('#rateTop')).to_be_visible()
+            expect(toggle).to_be_disabled()
+            expect(toggle).to_have_attribute('aria-pressed', 'false')
+            p.click('[data-view=finder]')
+            p.fill('#query', 'Any school')
+            check_events()
+            assert not beacons, signal
+
+        # On a slow connection keep only eligible codes until the counter is ready.
+        p.evaluate("window.name = 'slow'")
+        for cancel in (False, True):
+            events.clear()
+            p.reload()
+            expect(toggle).to_have_attribute('aria-pressed', 'true')
+            p.click('[data-view=finder]')
+            p.fill('#query', 'Example search')
+            p.fill('#query', 'Another example')
+            assert not events
+            if cancel:
+                toggle.click()
+                toggle.click()  # Don't send earlier activity on re-enabling counts.
+            p.evaluate('window.releaseConfig()')
+            expect(p.locator('#rateTop')).to_be_visible()
+            check_events(*([] if cancel else ['tool.finder']))
+
+        # A missing or untrusted counter must leave the calculator usable.
+        p.evaluate("window.name = ''")
         settings['worker'] = 'https://example.invalid'
         p.reload(wait_until='networkidle')
         assert p.locator('#rateTop').is_hidden() and p.locator('#publicFeedback').is_visible()
         report()
-        check_events(*expected)
+        check_events()
         browser.close()
-    print('Optional usage, privacy, feedback and PDF checks passed.')
+    print('Automatic counts, privacy, feedback and PDF checks passed.')
 
 
 check_usage_and_exports()

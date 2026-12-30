@@ -1,5 +1,11 @@
 # Changes
 
+## 4.1.1
+
+- Count tool use, completed reports by destination and PDF requests automatically on the connected site. Remove the initial usage prompt.
+- Add a Privacy link and an on/off switch. Keep previous declines and respect Global Privacy Control and Do Not Track. Feedback still requires an explicit submission.
+- Test the default behaviour, stored preferences, disabled analytics, PDF exports and feedback. The calculation rules and reference amounts are unchanged.
+
 ## 4.1.0
 
 - Generate a proof of funds PDF on the device, including the calculation, document checklist, evidence notes and links to official sources. Browser printing remains available.

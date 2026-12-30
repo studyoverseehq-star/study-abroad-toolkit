@@ -285,15 +285,22 @@ article{padding:17px}
  #funding.report #pof ul{margin:4px 0}
  #funding.report #pof ul li{margin:0}
 }
-#usagePrompt{padding:15px 18px 13px;margin:18px 0 0;border:1px solid #cdddf0;border-radius:10px;font-size:14px;color:#233757;background:#f6faff}
-#usagePrompt p{color:#41536b;font-size:13px;line-height:1.55;margin:2px 0}
-#usagePrompt summary{font-size:12px;color:#13489c;display:list-item;margin-top:4px;cursor:pointer}
-#usagePrompt details p{max-width:96ch;margin-top:8px}
-.sharebox,.choiceBtns,.answers{display:flex;align-items:center;gap:12px}
-.sharebox{justify-content:space-between}
-.choiceBtns{flex-shrink:0;flex-wrap:wrap;gap:8px}
-.choiceBtns button,.answers label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid #b5c8e2;color:#124cb6;font-weight:600;font-size:13px;border-radius:7px;padding:9px 13px;cursor:pointer}
-.choiceSummary{max-width:82ch}
+#usageSettings{margin:22px 0 18px;padding:16px 0;border-block:1px solid var(--edge);scroll-margin:24px;line-height:1.65}
+#usageSettings h2{font-size:18px;color:#202d45;letter-spacing:-.02em}
+#usageSettings p{max-width:95ch;font-size:13px;margin:8px 0 0}
+#usageSettings #usageNote{margin:0;font-size:13px}
+.usageLine{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;max-width:785px}
+#privacyChoice{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#1f3250;font-weight:600;font-size:14px;min-height:44px;border:0;padding:5px 7px}
+#privacyChoice:disabled{cursor:default;background:white}
+#usageState{font-weight:400;font-size:13px}
+.toggleTrack{background:#657487;height:22px;width:39px;display:block;border-radius:15px;padding:3px}
+.toggleTrack:before{content:"";background:white;width:16px;height:16px;display:block;border-radius:50%}
+#privacyChoice[aria-pressed=true] .toggleTrack{background:#0057ee}
+#privacyChoice[aria-pressed=true] .toggleTrack:before{transform:translateX(17px)}
+@media(max-width:450px){header{gap:8px;flex-wrap:wrap}header #privacyLink{padding:8px 0}header #printTool{padding:8px 5px}}
+@media print{#privacyLink,#usageSettings{display:none!important}}
+.answers{display:flex;align-items:center}
+.answers label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid #b5c8e2;color:#124cb6;font-weight:600;border-radius:7px;cursor:pointer}
 #rating{width:min(455px,93%);padding:24px}
 #closeRating{font-size:24px;padding:0 10px;border:0}
 #rating fieldset{padding:0;border:0;margin:18px 0 12px;min-width:0}
@@ -307,43 +314,28 @@ article{padding:17px}
 .answers label{flex:1;padding:10px 5px}
 .answers label:has(input:checked){background:#eaf3ff;border-color:#0045cd}
 .answers input{width:16px;height:16px;margin:0}
-#privacyChoice,#rateReport,#rateTop{font-size:14px;border:0;padding:4px 0;color:#004cd9;background:transparent;text-decoration:underline;text-underline-offset:3px}
+#rateReport,#rateTop{font-size:14px;border:0;padding:4px 0;color:#004cd9;background:transparent;text-decoration:underline;text-underline-offset:3px}
 #rateReport{margin-left:5px}
 #pof .pbuttons{flex-wrap:wrap}
 #pof #exportStatus:empty{display:none}
 #pof #exportStatus{color:#124087;font-size:13px}
 #pof .helpAfter{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:14px;background:#f2f6fb;color:#163567}
-@media(max-width:800px){.sharebox{flex-direction:column;align-items:start;gap:10px}.choiceBtns{width:100%}.choiceBtns button{flex:auto}#rateTop{font-size:12px}}
-@media(max-width:540px){#usagePrompt{padding:12px}#rating{padding:17px}#downloadReport{flex:1 0 100%;order:-1}}
-@media print{#usagePrompt,#rating,#exportStatus,.helpAfter{display:none!important}}
-#funding #usagePrompt{margin:0 0 22px}
+@media(max-width:800px){#rateTop{font-size:12px}}
+@media(max-width:540px){#rating{padding:17px}#downloadReport{flex:1 0 100%;order:-1}}
+@media print{#rating,#exportStatus,.helpAfter{display:none!important}}
 #rating .answers input{margin:0}
 #rating .answers label{font-size:14px}
 #rating .note{color:#475670}
-#usagePrompt details summary{padding:3px 0}
+
 
 </style>
-<body><header><a href="https://studyoversee.com"><img alt="StudyOversee" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDYiIGhlaWdodD0iNTUiIHZpZXdCb3g9Ijk3IDEwNiAyMDYgNTUiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQyX2xpbmVhcl80MTJfMiIgeDE9IjE0Ni44MzciIHkxPSIxMjIuNTcyIiB4Mj0iMTQ2LjgzNyIgeTI9IjE1OS42ODMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZGNkYzQiIgLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY5NzcxIiAvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50M19saW5lYXJfNDEyXzIiIHgxPSIxNDYuODM3IiB5MT0iMTIyLjU3MiIgeDI9IjE0Ni44MzciIHkyPSIxNTkuNjgzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNGRjZGM0IiIC8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGOTc3MSIgLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPjxwYXRoIGQ9Ik0xNDcuNjk4IDEyMi41NzJMMTQ0LjI0MiAxMzEuODU0SDExMi45OTNDMTExLjQ0NiAxMzEuODU0IDExMC41NzggMTMyLjYyOCAxMTAuNDA1IDEzNC4xNzhDMTEwLjIxNSAxMzUuNzI4IDExMC44OTQgMTM2LjUwMiAxMTIuNDQxIDEzNi41MDJIMTM1LjU5M0MxNDMuMzExIDEzNi41MDIgMTQ2LjY4OCAxNDAuMzYxIDE0NS43NDEgMTQ4LjA5M0MxNDQuNzk0IDE1NS44MjUgMTQwLjQ3IDE1OS42ODMgMTMyLjc1MyAxNTkuNjgzSDk5LjE4MzdMOTggMTUwLjQwMUgxMzMuODg5QzEzNS40MzYgMTUwLjQwMSAxMzYuMzA0IDE0OS42MjcgMTM2LjQ3NyAxNDguMDc3QzEzNi42ODIgMTQ2LjUyNyAxMzYuMDA0IDE0NS43NTMgMTM0LjQ1NyAxNDUuNzUzSDExMS4zMDRDMTAzLjU4NyAxNDUuNzUzIDEwMC4xOTQgMTQxLjg5NCAxMDEuMTQxIDEzNC4xNjJDMTAyLjA4OCAxMjYuNDMgMTA2LjQxMiAxMjIuNTcyIDExNC4xMjkgMTIyLjU3MkgxNDcuNjk4WiIgZmlsbD0idXJsKCNwYWludDJfbGluZWFyXzQxMl8yKSIgLz4KPHBhdGggZD0iTTE4NS4zNTUgMTIyLjU3MkMxOTMuMDcyIDEyMi41NzIgMTk2LjQ2NSAxMjYuNDMgMTk1LjUxOCAxMzQuMTYyTDE5My43OTggMTQ4LjA3N0MxOTIuODUxIDE1NS44MDkgMTg4LjUyNyAxNTkuNjY3IDE4MC44MDkgMTU5LjY2N0gxNTcuNjcyQzE0OS45NTUgMTU5LjY2NyAxNDYuNTYyIDE1NS44MDkgMTQ3LjUwOSAxNDguMDc3TDE0OS4yMjkgMTM0LjE2MkMxNTAuMTc2IDEyNi40MyAxNTQuNSAxMjIuNTcyIDE2Mi4yMTggMTIyLjU3MkgxODUuMzU1Wk0xODYuMjU0IDEzNC4xNzhDMTg2LjQ0NCAxMzIuNjI4IDE4NS43NjUgMTMxLjg1NCAxODQuMjE4IDEzMS44NTRIMTYxLjA2NkMxNTkuNTE5IDEzMS44NTQgMTU4LjY1MSAxMzIuNjI4IDE1OC40NzcgMTM0LjE3OEwxNTYuNzU3IDE0OC4wOTNDMTU2LjU2OCAxNDkuNjQyIDE1Ny4yNDYgMTUwLjQxNyAxNTguNzkzIDE1MC40MTdIMTgxLjk0NkMxODMuNDkyIDE1MC40MTcgMTg0LjM2IDE0OS42NDIgMTg0LjUzNCAxNDguMDkzTDE4Ni4yNTQgMTM0LjE3OFoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl80MTJfMikiIC8+CjxwYXRoIGQ9Ik0xMjAuOTE1IDExOC4zMDJDMTI1LjQ2MSAxMTQuOTAzIDEzMC41OSAxMTIuMTk5IDEzNi4wMDMgMTEwLjMwMUMxNDEuNDMyIDEwOC40MiAxNDcuMTQ2IDEwNy4zMTMgMTUyLjkyMiAxMDcuMDQ0QzE1OC42ODIgMTA2LjgzOSAxNjQuNTM4IDEwNy4zMjkgMTcwLjE0IDEwOS4wMDVDMTcxLjUxMyAxMDkuNTI3IDE3Mi45MDIgMTA5Ljk2OSAxNzQuMjQ0IDExMC41NTRMMTc2LjIwMSAxMTEuNTUxTDE3Ny4xNzkgMTEyLjA0MUwxNzguMTEgMTEyLjY0MkwxNzkuOTI1IDExMy44NzVDMTgwLjUwOSAxMTQuMzE4IDE4MS4wMyAxMTQuODU1IDE4MS41ODIgMTE1LjMzQzE4Mi43MTkgMTE2LjIzMSAxODMuNTM5IDExNy41MjggMTg0LjQwNyAxMTguNjVDMTg0LjUwMiAxMTguNzc3IDE4NC40ODYgMTE4Ljk2NyAxODQuMzYgMTE5LjA3N0MxODQuMjUgMTE5LjE3MiAxODQuMDkyIDExOS4xNTYgMTgzLjk4MSAxMTkuMDc3TDE4My45NSAxMTkuMDQ2QzE3OS41NjIgMTE1LjU1MSAxNzQuNDk2IDExMy41NDMgMTY5LjI0MSAxMTIuMTY3QzE2My45NjkgMTEwLjgzOSAxNTguNDkzIDExMC4yMDcgMTUzLjAxNyAxMTAuMzE3QzE0Ny41MjQgMTEwLjQxMiAxNDIuMDQ4IDExMS4yMTkgMTM2LjcxMyAxMTIuNjQyQzEzMS4zNzkgMTE0LjA2NSAxMjYuMTg3IDExNi4xMiAxMjEuMjMxIDExOC43OTNDMTIxLjA4OSAxMTguODcyIDEyMC45IDExOC44MjQgMTIwLjgyMSAxMTguNjgyQzEyMC43NTggMTE4LjU1NSAxMjAuODA1IDExOC4zODEgMTIwLjkxNSAxMTguMzAyWiIgZmlsbD0iIzAwMzlDOCIgLz4KPHBhdGggZD0iTTIwOS4xNzUgMTM4LjQ1NEMyMDcuMzc4IDEzOC40NTQgMjA1LjkyOCAxMzguMDg2IDIwNC44MjMgMTM3LjM1QzIwMy43MzMgMTM2LjU5OSAyMDMuMTg5IDEzNS41MDkgMjAzLjE4OSAxMzQuMDgxQzIwMy4xODkgMTMzLjk2MyAyMDMuMjAzIDEzMy43NTcgMjAzLjIzMyAxMzMuNDYySDIwNy44MDVDMjA3Ljc2MSAxMzMuOTYzIDIwNy44NjQgMTM0LjM1MyAyMDguMTE1IDEzNC42MzNDMjA4LjM2NSAxMzQuOTEzIDIwOC43NDggMTM1LjA1MyAyMDkuMjYzIDEzNS4wNTNDMjA5LjY5IDEzNS4wNTMgMjEwLjAyOSAxMzQuOTU3IDIxMC4yNzkgMTM0Ljc2NUMyMTAuNTQ1IDEzNC41NzQgMjEwLjY3NyAxMzQuMzAyIDIxMC42NzcgMTMzLjk0OEMyMTAuNjc3IDEzMy41MzYgMjEwLjQ4NiAxMzMuMTk3IDIxMC4xMDMgMTMyLjkzMkMyMDkuNzM1IDEzMi42NjcgMjA5LjEzMSAxMzIuMzU4IDIwOC4yOTEgMTMyLjAwNEMyMDcuNDUyIDEzMS42NTEgMjA2Ljc2IDEzMS4zMTkgMjA2LjIxNSAxMzEuMDFDMjA1LjY3IDEzMC42ODYgMjA1LjE5OSAxMzAuMjUyIDIwNC44MDEgMTI5LjcwN0MyMDQuNDA0IDEyOS4xNDcgMjA0LjIwNSAxMjguNDU1IDIwNC4yMDUgMTI3LjYzQzIwNC4yMDUgMTI2LjU1NSAyMDQuNDcgMTI1LjYzNSAyMDUgMTI0Ljg2OUMyMDUuNTMgMTI0LjA4OSAyMDYuMjY2IDEyMy41IDIwNy4yMDkgMTIzLjEwMkMyMDguMTY2IDEyMi42OSAyMDkuMjU2IDEyMi40ODMgMjEwLjQ3OCAxMjIuNDgzQzIxMS41ODMgMTIyLjQ4MyAyMTIuNTYyIDEyMi42NiAyMTMuNDE2IDEyMy4wMTRDMjE0LjI3IDEyMy4zNTIgMjE0LjkzMyAxMjMuODQ2IDIxNS40MDQgMTI0LjQ5NEMyMTUuODkgMTI1LjE0MiAyMTYuMTMzIDEyNS45MDcgMjE2LjEzMyAxMjYuNzkxQzIxNi4xMzMgMTI3LjAyNyAyMTYuMTI2IDEyNy4yMDMgMjE2LjExMSAxMjcuMzIxSDIxMS40NUMyMTEuNDY1IDEyNy4yNDcgMjExLjQ3MiAxMjcuMTQ0IDIxMS40NzIgMTI3LjAxMkMyMTEuNDcyIDEyNi42NTggMjExLjM2MiAxMjYuMzg2IDIxMS4xNDEgMTI2LjE5NUMyMTAuOTIgMTI1Ljk4OCAyMTAuNjE4IDEyNS44ODUgMjEwLjIzNSAxMjUuODg1QzIwOS44MzggMTI1Ljg4NSAyMDkuNTE0IDEyNS45ODggMjA5LjI2MyAxMjYuMTk1QzIwOS4wMjggMTI2LjM4NiAyMDguOTEgMTI2LjY1OCAyMDguOTEgMTI3LjAxMkMyMDguOTEgMTI3LjM5NSAyMDkuMDk0IDEyNy43MjYgMjA5LjQ2MiAxMjguMDA2QzIwOS44NDUgMTI4LjI3MSAyMTAuNDM0IDEyOC41ODggMjExLjIyOSAxMjguOTU2QzIxMi4wODMgMTI5LjM1MyAyMTIuNzgzIDEyOS43MjkgMjEzLjMyOCAxMzAuMDgyQzIxMy44ODcgMTMwLjQyMSAyMTQuMzY2IDEzMC44NzggMjE0Ljc2NCAxMzEuNDUyQzIxNS4xNjEgMTMyLjAyNiAyMTUuMzYgMTMyLjczMyAyMTUuMzYgMTMzLjU3M0MyMTUuMzYgMTM0LjUgMjE1LjExIDEzNS4zNCAyMTQuNjA5IDEzNi4wOTFDMjE0LjEwOCAxMzYuODI3IDIxMy4zOTQgMTM3LjQwOSAyMTIuNDY2IDEzNy44MzZDMjExLjUzOSAxMzguMjQ4IDIxMC40NDEgMTM4LjQ1NCAyMDkuMTc1IDEzOC40NTRaTTIzMS4xNzMgMTIyLjcyNkwyMzAuNTU0IDEyNi4xNzJIMjI2LjQyNEwyMjQuMjgxIDEzOC4zSDIxOS45MjlMMjIyLjA3MiAxMjYuMTcySDIxNy45NjNMMjE4LjU4MiAxMjIuNzI2SDIzMS4xNzNaTTIzNy4wMTYgMTIyLjcyNkwyMzUuNDQ4IDEzMS43NjFDMjM1LjQwMyAxMzIuMDI2IDIzNS4zODEgMTMyLjI3NyAyMzUuMzgxIDEzMi41MTJDMjM1LjM4MSAxMzMuMTAxIDIzNS41MzYgMTMzLjU1OCAyMzUuODQ1IDEzMy44ODJDMjM2LjE2OSAxMzQuMjA2IDIzNi42NjMgMTM0LjM2OCAyMzcuMzI1IDEzNC4zNjhDMjM4LjEyIDEzNC4zNjggMjM4Ljc2MSAxMzQuMTQgMjM5LjI0NyAxMzMuNjgzQzIzOS43MzMgMTMzLjIyNiAyNDAuMDUgMTMyLjU4NiAyNDAuMTk3IDEzMS43NjFMMjQxLjc4NyAxMjIuNzI2SDI0Ni4xMTdMMjQ0LjUyNyAxMzEuNzYxQzI0NC4yNzYgMTMzLjIzNCAyNDMuNzY4IDEzNC40NzEgMjQzLjAwMiAxMzUuNDcyQzI0Mi4yMzcgMTM2LjQ3NCAyNDEuMzAxIDEzNy4yMjUgMjQwLjE5NyAxMzcuNzI1QzIzOS4wOTIgMTM4LjIxMSAyMzcuODg1IDEzOC40NTQgMjM2LjU3NCAxMzguNDU0QzIzNC44ODEgMTM4LjQ1NCAyMzMuNTE4IDEzOC4wMTMgMjMyLjQ4OCAxMzcuMTI5QzIzMS40NzEgMTM2LjI0NSAyMzAuOTYzIDEzNC45NzkgMjMwLjk2MyAxMzMuMzNDMjMwLjk2MyAxMzIuNzk5IDIzMS4wMTUgMTMyLjI3NyAyMzEuMTE4IDEzMS43NjFMMjMyLjcwOCAxMjIuNzI2SDIzNy4wMTZaTTI1NC42NjQgMTIyLjcyNkMyNTYuMDkyIDEyMi43MjYgMjU3LjMyOSAxMjIuOTg0IDI1OC4zNzUgMTIzLjVDMjU5LjQyMSAxMjQgMjYwLjIxNiAxMjQuNzE1IDI2MC43NjEgMTI1LjY0MkMyNjEuMzA2IDEyNi41NyAyNjEuNTc4IDEyNy42NTIgMjYxLjU3OCAxMjguODlDMjYxLjU3OCAxMjkuNDQ5IDI2MS41MjYgMTI5Ljk4NyAyNjEuNDIzIDEzMC41MDJDMjYxLjE1OCAxMzIuMDA0IDI2MC41ODQgMTMzLjM0NCAyNTkuNyAxMzQuNTIyQzI1OC44MzIgMTM1LjcwMSAyNTcuNzIgMTM2LjYyOCAyNTYuMzY1IDEzNy4zMDZDMjU1LjAyNSAxMzcuOTY4IDI1My41MzcgMTM4LjMgMjUxLjkwMyAxMzguM0gyNDUuNzRMMjQ4LjUwMSAxMjIuNzI2SDI1NC42NjRaTTI1Mi4yNTYgMTM0LjVDMjUzLjUyMyAxMzQuNSAyNTQuNTc2IDEzNC4xNTQgMjU1LjQxNSAxMzMuNDYyQzI1Ni4yNTQgMTMyLjc1NSAyNTYuNzkyIDEzMS43NjkgMjU3LjAyOCAxMzAuNTAyQzI1Ny4wODYgMTMwLjIwOCAyNTcuMTE2IDEyOS44OTEgMjU3LjExNiAxMjkuNTUyQzI1Ny4xMTYgMTI4LjU2NiAyNTYuODE0IDEyNy44MDcgMjU2LjIxIDEyNy4yNzdDMjU1LjYwNiAxMjYuNzQ3IDI1NC43NiAxMjYuNDgyIDI1My42NyAxMjYuNDgySDI1Mi4xOUwyNTAuNzU0IDEzNC41SDI1Mi4yNTZaTTI3OC45MDQgMTIyLjcyNkwyNzEuNTQ4IDEzMy4zNTJMMjcwLjY2NSAxMzguM0gyNjYuMzM1TDI2Ny4xOTcgMTMzLjM1MkwyNjMuNTk2IDEyMi43MjZIMjY4LjU0NEwyNzAuMjIzIDEyOC43NTdMMjc0LjAyMiAxMjIuNzI2SDI3OC45MDRaTTIxMC4yNTcgMTU4LjQ1NEMyMDguOTQ3IDE1OC40NTQgMjA3Ljc5MSAxNTguMTgyIDIwNi43ODkgMTU3LjYzN0MyMDUuNzg4IDE1Ny4wOTIgMjA1LjAxNSAxNTYuMzI2IDIwNC40NyAxNTUuMzRDMjAzLjkyNSAxNTQuMzUzIDIwMy42NTIgMTUzLjIxOSAyMDMuNjUyIDE1MS45MzhDMjAzLjY1MiAxNTAuMDk3IDIwNC4wMzUgMTQ4LjQ2MiAyMDQuODAxIDE0Ny4wMzRDMjA1LjU4MiAxNDUuNTkxIDIwNi42NjQgMTQ0LjQ3MiAyMDguMDQ4IDE0My42NzZDMjA5LjQ0NyAxNDIuODgxIDIxMS4wNDUgMTQyLjQ4MyAyMTIuODQyIDE0Mi40ODNDMjE0LjE4MiAxNDIuNDgzIDIxNS4zNTMgMTQyLjc1NiAyMTYuMzU0IDE0My4zMDFDMjE3LjM3IDE0My44MzEgMjE4LjE1MSAxNDQuNTg5IDIxOC42OTYgMTQ1LjU3NkMyMTkuMjQxIDE0Ni41NDggMjE5LjUxMyAxNDcuNjc1IDIxOS41MTMgMTQ4Ljk1NkMyMTkuNTEzIDE1MC43ODIgMjE5LjEyMyAxNTIuNDE3IDIxOC4zNDIgMTUzLjg2QzIxNy41NjIgMTU1LjMwMyAyMTYuNDcyIDE1Ni40MyAyMTUuMDczIDE1Ny4yMzlDMjEzLjY3NCAxNTguMDQ5IDIxMi4wNjkgMTU4LjQ1NCAyMTAuMjU3IDE1OC40NTRaTTIxMC45MiAxNTQuNDM0QzIxMS43ODkgMTU0LjQzNCAyMTIuNTQ3IDE1NC4yMDYgMjEzLjE5NSAxNTMuNzQ5QzIxMy44NTggMTUzLjI5MyAyMTQuMzU5IDE1Mi42ODkgMjE0LjY5NyAxNTEuOTM4QzIxNS4wNTEgMTUxLjE3MiAyMTUuMjI4IDE1MC4zNDcgMjE1LjIyOCAxNDkuNDY0QzIxNS4yMjggMTQ4LjUyMSAyMTQuOTcgMTQ3Ljc5MiAyMTQuNDU0IDE0Ny4yNzdDMjEzLjk1NCAxNDYuNzQ3IDIxMy4yMzIgMTQ2LjQ4MiAyMTIuMjkgMTQ2LjQ4MkMyMTEuNDIxIDE0Ni40ODIgMjEwLjY1NSAxNDYuNzEgMjA5Ljk5MiAxNDcuMTY3QzIwOS4zMyAxNDcuNjA4IDIwOC44MjIgMTQ4LjIwNSAyMDguNDY4IDE0OC45NTZDMjA4LjExNSAxNDkuNzA3IDIwNy45MzggMTUwLjUzMiAyMDcuOTM4IDE1MS40M0MyMDcuOTM4IDE1Mi4zNTggMjA4LjE5NiAxNTMuMDk0IDIwOC43MTEgMTUzLjYzOUMyMDkuMjI2IDE1NC4xNjkgMjA5Ljk2MyAxNTQuNDM0IDIxMC45MiAxNTQuNDM0Wk0yMjYuMzYzIDE0Mi43MjZMMjI3LjkxIDE1My45NDhMMjMzLjQxIDE0Mi43MjZIMjM4LjAyN0wyMjkuODk4IDE1OC4zSDIyNC4zNzVMMjIxLjc0NyAxNDIuNzI2SDIyNi4zNjNaTTI0My4xMDkgMTQ2LjE1TDI0Mi42NjcgMTQ4LjczNUgyNDcuNjM3TDI0Ny4wNDEgMTUyLjAyNkgyNDIuMDcxTDI0MS41NjMgMTU0Ljg1NEgyNDcuMTk2TDI0Ni41OTkgMTU4LjNIMjM2LjYxNUwyMzkuMzc2IDE0Mi43MjZIMjQ5LjMzOEwyNDguNzQyIDE0Ni4xNUgyNDMuMTA5Wk0yNTguMzA0IDE0Mi43MjZDMjU5LjkzOCAxNDIuNzI2IDI2MS4xODMgMTQzLjA5NSAyNjIuMDM3IDE0My44MzFDMjYyLjg5MSAxNDQuNTUzIDI2My4zMTggMTQ1LjUxNyAyNjMuMzE4IDE0Ni43MjVDMjYzLjMxOCAxNDcuMDkzIDI2My4yODggMTQ3LjQyNCAyNjMuMjMgMTQ3LjcxOUMyNjMuMDUzIDE0OC43NzkgMjYyLjYwNCAxNDkuNzE0IDI2MS44ODIgMTUwLjUyNEMyNjEuMTYxIDE1MS4zMTkgMjYwLjIwMyAxNTEuODg2IDI1OS4wMSAxNTIuMjI1TDI2MS40NCAxNTguM0gyNTYuNjI1TDI1NC41NDggMTUyLjU1NkgyNTQuMDg0TDI1My4wNjggMTU4LjNIMjQ4LjcxN0wyNTEuNDc4IDE0Mi43MjZIMjU4LjMwNFpNMjU0LjYxNSAxNDkuNTk2SDI1Ni43NTdDMjU3LjkwNiAxNDkuNTk2IDI1OC41ODMgMTQ5LjA1MiAyNTguNzkgMTQ3Ljk2MkMyNTguODE5IDE0Ny43ODUgMjU4LjgzNCAxNDcuNjYgMjU4LjgzNCAxNDcuNTg2QzI1OC44MzQgMTQ3LjE4OSAyNTguNzAxIDE0Ni44NzkgMjU4LjQzNiAxNDYuNjU4QzI1OC4xODYgMTQ2LjQzOCAyNTcuODEgMTQ2LjMyNyAyNTcuMzEgMTQ2LjMyN0gyNTUuMTY3TDI1NC42MTUgMTQ5LjU5NlpNMjY5Ljc3MSAxNTguNDU0QzI2Ny45NzQgMTU4LjQ1NCAyNjYuNTI0IDE1OC4wODYgMjY1LjQxOSAxNTcuMzVDMjY0LjMzIDE1Ni41OTkgMjYzLjc4NSAxNTUuNTA5IDI2My43ODUgMTU0LjA4MUMyNjMuNzg1IDE1My45NjMgMjYzLjc5OSAxNTMuNzU3IDI2My44MjkgMTUzLjQ2MkgyNjguNDAyQzI2OC4zNTcgMTUzLjk2MyAyNjguNDYgMTU0LjM1MyAyNjguNzExIDE1NC42MzNDMjY4Ljk2MSAxNTQuOTEzIDI2OS4zNDQgMTU1LjA1MyAyNjkuODU5IDE1NS4wNTNDMjcwLjI4NyAxNTUuMDUzIDI3MC42MjUgMTU0Ljk1NyAyNzAuODc2IDE1NC43NjVDMjcxLjE0MSAxNTQuNTc0IDI3MS4yNzMgMTU0LjMwMiAyNzEuMjczIDE1My45NDhDMjcxLjI3MyAxNTMuNTM2IDI3MS4wODIgMTUzLjE5NyAyNzAuNjk5IDE1Mi45MzJDMjcwLjMzMSAxNTIuNjY3IDI2OS43MjcgMTUyLjM1OCAyNjguODg4IDE1Mi4wMDRDMjY4LjA0OCAxNTEuNjUxIDI2Ny4zNTYgMTUxLjMxOSAyNjYuODExIDE1MS4wMUMyNjYuMjY2IDE1MC42ODYgMjY1Ljc5NSAxNTAuMjUyIDI2NS4zOTcgMTQ5LjcwN0MyNjUgMTQ5LjE0NyAyNjQuODAxIDE0OC40NTUgMjY0LjgwMSAxNDcuNjNDMjY0LjgwMSAxNDYuNTU1IDI2NS4wNjYgMTQ1LjYzNSAyNjUuNTk2IDE0NC44NjlDMjY2LjEyNiAxNDQuMDg5IDI2Ni44NjMgMTQzLjUgMjY3LjgwNSAxNDMuMTAyQzI2OC43NjIgMTQyLjY5IDI2OS44NTIgMTQyLjQ4MyAyNzEuMDc0IDE0Mi40ODNDMjcyLjE3OSAxNDIuNDgzIDI3My4xNTggMTQyLjY2IDI3NC4wMTIgMTQzLjAxNEMyNzQuODY3IDE0My4zNTIgMjc1LjUyOSAxNDMuODQ2IDI3NiAxNDQuNDk0QzI3Ni40ODYgMTQ1LjE0MiAyNzYuNzI5IDE0NS45MDcgMjc2LjcyOSAxNDYuNzkxQzI3Ni43MjkgMTQ3LjAyNyAyNzYuNzIyIDE0Ny4yMDMgMjc2LjcwNyAxNDcuMzIxSDI3Mi4wNDZDMjcyLjA2MSAxNDcuMjQ3IDI3Mi4wNjggMTQ3LjE0NCAyNzIuMDY4IDE0Ny4wMTJDMjcyLjA2OCAxNDYuNjU4IDI3MS45NTggMTQ2LjM4NiAyNzEuNzM3IDE0Ni4xOTVDMjcxLjUxNiAxNDUuOTg4IDI3MS4yMTQgMTQ1Ljg4NSAyNzAuODMxIDE0NS44ODVDMjcwLjQzNCAxNDUuODg1IDI3MC4xMSAxNDUuOTg4IDI2OS44NTkgMTQ2LjE5NUMyNjkuNjI0IDE0Ni4zODYgMjY5LjUwNiAxNDYuNjU4IDI2OS41MDYgMTQ3LjAxMkMyNjkuNTA2IDE0Ny4zOTUgMjY5LjY5IDE0Ny43MjYgMjcwLjA1OCAxNDguMDA2QzI3MC40NDEgMTQ4LjI3MSAyNzEuMDMgMTQ4LjU4OCAyNzEuODI1IDE0OC45NTZDMjcyLjY4IDE0OS4zNTMgMjczLjM3OSAxNDkuNzI5IDI3My45MjQgMTUwLjA4MkMyNzQuNDg0IDE1MC40MjEgMjc0Ljk2MiAxNTAuODc4IDI3NS4zNiAxNTEuNDUyQzI3NS43NTcgMTUyLjAyNiAyNzUuOTU2IDE1Mi43MzMgMjc1Ljk1NiAxNTMuNTczQzI3NS45NTYgMTU0LjUgMjc1LjcwNiAxNTUuMzQgMjc1LjIwNSAxNTYuMDkxQzI3NC43MDUgMTU2LjgyNyAyNzMuOTkgMTU3LjQwOSAyNzMuMDYzIDE1Ny44MzZDMjcyLjEzNSAxNTguMjQ4IDI3MS4wMzggMTU4LjQ1NCAyNjkuNzcxIDE1OC40NTRaTTI4My43NzIgMTQ2LjE1TDI4My4zMzEgMTQ4LjczNUgyODguMzAxTDI4Ny43MDQgMTUyLjAyNkgyODIuNzM0TDI4Mi4yMjYgMTU0Ljg1NEgyODcuODU5TDI4Ny4yNjMgMTU4LjNIMjc3LjI3OEwyODAuMDM5IDE0Mi43MjZIMjkwLjAwMkwyODkuNDA1IDE0Ni4xNUgyODMuNzcyWk0yOTUuODc0IDE0Ni4xNUwyOTUuNDMzIDE0OC43MzVIMzAwLjQwM0wyOTkuODA2IDE1Mi4wMjZIMjk0LjgzNkwyOTQuMzI4IDE1NC44NTRIMjk5Ljk2MUwyOTkuMzY1IDE1OC4zSDI4OS4zOEwyOTIuMTQxIDE0Mi43MjZIMzAyLjEwNEwzMDEuNTA3IDE0Ni4xNUgyOTUuODc0WiIgZmlsbD0iIzM1MzUzNSIgLz4KPC9zdmc+"></a><b>Study Abroad Toolkit</b><button type="button" id="rateTop" hidden>Feedback</button><a id="publicFeedback" href="https://github.com/studyoverseehq-star/study-abroad-toolkit/issues/new?title=Planner+feedback+%E2%80%94+&amp;body=Please+use+fictional+amounts+and+remove+personal+information.+This+issue+will+be+public.%0A%0AWhich+task+did+you+try%3F%0A%0AWhat+happened%3F%0A%0AWhat+would+make+it+easier%3F%0A%0ADevice+and+browser+%28optional%29" target="_blank" rel="noopener noreferrer">Feedback</a><button id="printTool" onclick="print()">Print / Save PDF</button></header>
+<body><header><a href="https://studyoversee.com"><img alt="StudyOversee" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDYiIGhlaWdodD0iNTUiIHZpZXdCb3g9Ijk3IDEwNiAyMDYgNTUiIGZpbGw9Im5vbmUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQyX2xpbmVhcl80MTJfMiIgeDE9IjE0Ni44MzciIHkxPSIxMjIuNTcyIiB4Mj0iMTQ2LjgzNyIgeTI9IjE1OS42ODMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZGNkYzQiIgLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY5NzcxIiAvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50M19saW5lYXJfNDEyXzIiIHgxPSIxNDYuODM3IiB5MT0iMTIyLjU3MiIgeDI9IjE0Ni44MzciIHkyPSIxNTkuNjgzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiNGRjZGM0IiIC8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGOTc3MSIgLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPjxwYXRoIGQ9Ik0xNDcuNjk4IDEyMi41NzJMMTQ0LjI0MiAxMzEuODU0SDExMi45OTNDMTExLjQ0NiAxMzEuODU0IDExMC41NzggMTMyLjYyOCAxMTAuNDA1IDEzNC4xNzhDMTEwLjIxNSAxMzUuNzI4IDExMC44OTQgMTM2LjUwMiAxMTIuNDQxIDEzNi41MDJIMTM1LjU5M0MxNDMuMzExIDEzNi41MDIgMTQ2LjY4OCAxNDAuMzYxIDE0NS43NDEgMTQ4LjA5M0MxNDQuNzk0IDE1NS44MjUgMTQwLjQ3IDE1OS42ODMgMTMyLjc1MyAxNTkuNjgzSDk5LjE4MzdMOTggMTUwLjQwMUgxMzMuODg5QzEzNS40MzYgMTUwLjQwMSAxMzYuMzA0IDE0OS42MjcgMTM2LjQ3NyAxNDguMDc3QzEzNi42ODIgMTQ2LjUyNyAxMzYuMDA0IDE0NS43NTMgMTM0LjQ1NyAxNDUuNzUzSDExMS4zMDRDMTAzLjU4NyAxNDUuNzUzIDEwMC4xOTQgMTQxLjg5NCAxMDEuMTQxIDEzNC4xNjJDMTAyLjA4OCAxMjYuNDMgMTA2LjQxMiAxMjIuNTcyIDExNC4xMjkgMTIyLjU3MkgxNDcuNjk4WiIgZmlsbD0idXJsKCNwYWludDJfbGluZWFyXzQxMl8yKSIgLz4KPHBhdGggZD0iTTE4NS4zNTUgMTIyLjU3MkMxOTMuMDcyIDEyMi41NzIgMTk2LjQ2NSAxMjYuNDMgMTk1LjUxOCAxMzQuMTYyTDE5My43OTggMTQ4LjA3N0MxOTIuODUxIDE1NS44MDkgMTg4LjUyNyAxNTkuNjY3IDE4MC44MDkgMTU5LjY2N0gxNTcuNjcyQzE0OS45NTUgMTU5LjY2NyAxNDYuNTYyIDE1NS44MDkgMTQ3LjUwOSAxNDguMDc3TDE0OS4yMjkgMTM0LjE2MkMxNTAuMTc2IDEyNi40MyAxNTQuNSAxMjIuNTcyIDE2Mi4yMTggMTIyLjU3MkgxODUuMzU1Wk0xODYuMjU0IDEzNC4xNzhDMTg2LjQ0NCAxMzIuNjI4IDE4NS43NjUgMTMxLjg1NCAxODQuMjE4IDEzMS44NTRIMTYxLjA2NkMxNTkuNTE5IDEzMS44NTQgMTU4LjY1MSAxMzIuNjI4IDE1OC40NzcgMTM0LjE3OEwxNTYuNzU3IDE0OC4wOTNDMTU2LjU2OCAxNDkuNjQyIDE1Ny4yNDYgMTUwLjQxNyAxNTguNzkzIDE1MC40MTdIMTgxLjk0NkMxODMuNDkyIDE1MC40MTcgMTg0LjM2IDE0OS42NDIgMTg0LjUzNCAxNDguMDkzTDE4Ni4yNTQgMTM0LjE3OFoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl80MTJfMikiIC8+CjxwYXRoIGQ9Ik0xMjAuOTE1IDExOC4zMDJDMTI1LjQ2MSAxMTQuOTAzIDEzMC41OSAxMTIuMTk5IDEzNi4wMDMgMTEwLjMwMUMxNDEuNDMyIDEwOC40MiAxNDcuMTQ2IDEwNy4zMTMgMTUyLjkyMiAxMDcuMDQ0QzE1OC42ODIgMTA2LjgzOSAxNjQuNTM4IDEwNy4zMjkgMTcwLjE0IDEwOS4wMDVDMTcxLjUxMyAxMDkuNTI3IDE3Mi45MDIgMTA5Ljk2OSAxNzQuMjQ0IDExMC41NTRMMTc2LjIwMSAxMTEuNTUxTDE3Ny4xNzkgMTEyLjA0MUwxNzguMTEgMTEyLjY0MkwxNzkuOTI1IDExMy44NzVDMTgwLjUwOSAxMTQuMzE4IDE4MS4wMyAxMTQuODU1IDE4MS41ODIgMTE1LjMzQzE4Mi43MTkgMTE2LjIzMSAxODMuNTM5IDExNy41MjggMTg0LjQwNyAxMTguNjVDMTg0LjUwMiAxMTguNzc3IDE4NC40ODYgMTE4Ljk2NyAxODQuMzYgMTE5LjA3N0MxODQuMjUgMTE5LjE3MiAxODQuMDkyIDExOS4xNTYgMTgzLjk4MSAxMTkuMDc3TDE4My45NSAxMTkuMDQ2QzE3OS41NjIgMTE1LjU1MSAxNzQuNDk2IDExMy41NDMgMTY5LjI0MSAxMTIuMTY3QzE2My45NjkgMTEwLjgzOSAxNTguNDkzIDExMC4yMDcgMTUzLjAxNyAxMTAuMzE3QzE0Ny41MjQgMTEwLjQxMiAxNDIuMDQ4IDExMS4yMTkgMTM2LjcxMyAxMTIuNjQyQzEzMS4zNzkgMTE0LjA2NSAxMjYuMTg3IDExNi4xMiAxMjEuMjMxIDExOC43OTNDMTIxLjA4OSAxMTguODcyIDEyMC45IDExOC44MjQgMTIwLjgyMSAxMTguNjgyQzEyMC43NTggMTE4LjU1NSAxMjAuODA1IDExOC4zODEgMTIwLjkxNSAxMTguMzAyWiIgZmlsbD0iIzAwMzlDOCIgLz4KPHBhdGggZD0iTTIwOS4xNzUgMTM4LjQ1NEMyMDcuMzc4IDEzOC40NTQgMjA1LjkyOCAxMzguMDg2IDIwNC44MjMgMTM3LjM1QzIwMy43MzMgMTM2LjU5OSAyMDMuMTg5IDEzNS41MDkgMjAzLjE4OSAxMzQuMDgxQzIwMy4xODkgMTMzLjk2MyAyMDMuMjAzIDEzMy43NTcgMjAzLjIzMyAxMzMuNDYySDIwNy44MDVDMjA3Ljc2MSAxMzMuOTYzIDIwNy44NjQgMTM0LjM1MyAyMDguMTE1IDEzNC42MzNDMjA4LjM2NSAxMzQuOTEzIDIwOC43NDggMTM1LjA1MyAyMDkuMjYzIDEzNS4wNTNDMjA5LjY5IDEzNS4wNTMgMjEwLjAyOSAxMzQuOTU3IDIxMC4yNzkgMTM0Ljc2NUMyMTAuNTQ1IDEzNC41NzQgMjEwLjY3NyAxMzQuMzAyIDIxMC42NzcgMTMzLjk0OEMyMTAuNjc3IDEzMy41MzYgMjEwLjQ4NiAxMzMuMTk3IDIxMC4xMDMgMTMyLjkzMkMyMDkuNzM1IDEzMi42NjcgMjA5LjEzMSAxMzIuMzU4IDIwOC4yOTEgMTMyLjAwNEMyMDcuNDUyIDEzMS42NTEgMjA2Ljc2IDEzMS4zMTkgMjA2LjIxNSAxMzEuMDFDMjA1LjY3IDEzMC42ODYgMjA1LjE5OSAxMzAuMjUyIDIwNC44MDEgMTI5LjcwN0MyMDQuNDA0IDEyOS4xNDcgMjA0LjIwNSAxMjguNDU1IDIwNC4yMDUgMTI3LjYzQzIwNC4yMDUgMTI2LjU1NSAyMDQuNDcgMTI1LjYzNSAyMDUgMTI0Ljg2OUMyMDUuNTMgMTI0LjA4OSAyMDYuMjY2IDEyMy41IDIwNy4yMDkgMTIzLjEwMkMyMDguMTY2IDEyMi42OSAyMDkuMjU2IDEyMi40ODMgMjEwLjQ3OCAxMjIuNDgzQzIxMS41ODMgMTIyLjQ4MyAyMTIuNTYyIDEyMi42NiAyMTMuNDE2IDEyMy4wMTRDMjE0LjI3IDEyMy4zNTIgMjE0LjkzMyAxMjMuODQ2IDIxNS40MDQgMTI0LjQ5NEMyMTUuODkgMTI1LjE0MiAyMTYuMTMzIDEyNS45MDcgMjE2LjEzMyAxMjYuNzkxQzIxNi4xMzMgMTI3LjAyNyAyMTYuMTI2IDEyNy4yMDMgMjE2LjExMSAxMjcuMzIxSDIxMS40NUMyMTEuNDY1IDEyNy4yNDcgMjExLjQ3MiAxMjcuMTQ0IDIxMS40NzIgMTI3LjAxMkMyMTEuNDcyIDEyNi42NTggMjExLjM2MiAxMjYuMzg2IDIxMS4xNDEgMTI2LjE5NUMyMTAuOTIgMTI1Ljk4OCAyMTAuNjE4IDEyNS44ODUgMjEwLjIzNSAxMjUuODg1QzIwOS44MzggMTI1Ljg4NSAyMDkuNTE0IDEyNS45ODggMjA5LjI2MyAxMjYuMTk1QzIwOS4wMjggMTI2LjM4NiAyMDguOTEgMTI2LjY1OCAyMDguOTEgMTI3LjAxMkMyMDguOTEgMTI3LjM5NSAyMDkuMDk0IDEyNy43MjYgMjA5LjQ2MiAxMjguMDA2QzIwOS44NDUgMTI4LjI3MSAyMTAuNDM0IDEyOC41ODggMjExLjIyOSAxMjguOTU2QzIxMi4wODMgMTI5LjM1MyAyMTIuNzgzIDEyOS43MjkgMjEzLjMyOCAxMzAuMDgyQzIxMy44ODcgMTMwLjQyMSAyMTQuMzY2IDEzMC44NzggMjE0Ljc2NCAxMzEuNDUyQzIxNS4xNjEgMTMyLjAyNiAyMTUuMzYgMTMyLjczMyAyMTUuMzYgMTMzLjU3M0MyMTUuMzYgMTM0LjUgMjE1LjExIDEzNS4zNCAyMTQuNjA5IDEzNi4wOTFDMjE0LjEwOCAxMzYuODI3IDIxMy4zOTQgMTM3LjQwOSAyMTIuNDY2IDEzNy44MzZDMjExLjUzOSAxMzguMjQ4IDIxMC40NDEgMTM4LjQ1NCAyMDkuMTc1IDEzOC40NTRaTTIzMS4xNzMgMTIyLjcyNkwyMzAuNTU0IDEyNi4xNzJIMjI2LjQyNEwyMjQuMjgxIDEzOC4zSDIxOS45MjlMMjIyLjA3MiAxMjYuMTcySDIxNy45NjNMMjE4LjU4MiAxMjIuNzI2SDIzMS4xNzNaTTIzNy4wMTYgMTIyLjcyNkwyMzUuNDQ4IDEzMS43NjFDMjM1LjQwMyAxMzIuMDI2IDIzNS4zODEgMTMyLjI3NyAyMzUuMzgxIDEzMi41MTJDMjM1LjM4MSAxMzMuMTAxIDIzNS41MzYgMTMzLjU1OCAyMzUuODQ1IDEzMy44ODJDMjM2LjE2OSAxMzQuMjA2IDIzNi42NjMgMTM0LjM2OCAyMzcuMzI1IDEzNC4zNjhDMjM4LjEyIDEzNC4zNjggMjM4Ljc2MSAxMzQuMTQgMjM5LjI0NyAxMzMuNjgzQzIzOS43MzMgMTMzLjIyNiAyNDAuMDUgMTMyLjU4NiAyNDAuMTk3IDEzMS43NjFMMjQxLjc4NyAxMjIuNzI2SDI0Ni4xMTdMMjQ0LjUyNyAxMzEuNzYxQzI0NC4yNzYgMTMzLjIzNCAyNDMuNzY4IDEzNC40NzEgMjQzLjAwMiAxMzUuNDcyQzI0Mi4yMzcgMTM2LjQ3NCAyNDEuMzAxIDEzNy4yMjUgMjQwLjE5NyAxMzcuNzI1QzIzOS4wOTIgMTM4LjIxMSAyMzcuODg1IDEzOC40NTQgMjM2LjU3NCAxMzguNDU0QzIzNC44ODEgMTM4LjQ1NCAyMzMuNTE4IDEzOC4wMTMgMjMyLjQ4OCAxMzcuMTI5QzIzMS40NzEgMTM2LjI0NSAyMzAuOTYzIDEzNC45NzkgMjMwLjk2MyAxMzMuMzNDMjMwLjk2MyAxMzIuNzk5IDIzMS4wMTUgMTMyLjI3NyAyMzEuMTE4IDEzMS43NjFMMjMyLjcwOCAxMjIuNzI2SDIzNy4wMTZaTTI1NC42NjQgMTIyLjcyNkMyNTYuMDkyIDEyMi43MjYgMjU3LjMyOSAxMjIuOTg0IDI1OC4zNzUgMTIzLjVDMjU5LjQyMSAxMjQgMjYwLjIxNiAxMjQuNzE1IDI2MC43NjEgMTI1LjY0MkMyNjEuMzA2IDEyNi41NyAyNjEuNTc4IDEyNy42NTIgMjYxLjU3OCAxMjguODlDMjYxLjU3OCAxMjkuNDQ5IDI2MS41MjYgMTI5Ljk4NyAyNjEuNDIzIDEzMC41MDJDMjYxLjE1OCAxMzIuMDA0IDI2MC41ODQgMTMzLjM0NCAyNTkuNyAxMzQuNTIyQzI1OC44MzIgMTM1LjcwMSAyNTcuNzIgMTM2LjYyOCAyNTYuMzY1IDEzNy4zMDZDMjU1LjAyNSAxMzcuOTY4IDI1My41MzcgMTM4LjMgMjUxLjkwMyAxMzguM0gyNDUuNzRMMjQ4LjUwMSAxMjIuNzI2SDI1NC42NjRaTTI1Mi4yNTYgMTM0LjVDMjUzLjUyMyAxMzQuNSAyNTQuNTc2IDEzNC4xNTQgMjU1LjQxNSAxMzMuNDYyQzI1Ni4yNTQgMTMyLjc1NSAyNTYuNzkyIDEzMS43NjkgMjU3LjAyOCAxMzAuNTAyQzI1Ny4wODYgMTMwLjIwOCAyNTcuMTE2IDEyOS44OTEgMjU3LjExNiAxMjkuNTUyQzI1Ny4xMTYgMTI4LjU2NiAyNTYuODE0IDEyNy44MDcgMjU2LjIxIDEyNy4yNzdDMjU1LjYwNiAxMjYuNzQ3IDI1NC43NiAxMjYuNDgyIDI1My42NyAxMjYuNDgySDI1Mi4xOUwyNTAuNzU0IDEzNC41SDI1Mi4yNTZaTTI3OC45MDQgMTIyLjcyNkwyNzEuNTQ4IDEzMy4zNTJMMjcwLjY2NSAxMzguM0gyNjYuMzM1TDI2Ny4xOTcgMTMzLjM1MkwyNjMuNTk2IDEyMi43MjZIMjY4LjU0NEwyNzAuMjIzIDEyOC43NTdMMjc0LjAyMiAxMjIuNzI2SDI3OC45MDRaTTIxMC4yNTcgMTU4LjQ1NEMyMDguOTQ3IDE1OC40NTQgMjA3Ljc5MSAxNTguMTgyIDIwNi43ODkgMTU3LjYzN0MyMDUuNzg4IDE1Ny4wOTIgMjA1LjAxNSAxNTYuMzI2IDIwNC40NyAxNTUuMzRDMjAzLjkyNSAxNTQuMzUzIDIwMy42NTIgMTUzLjIxOSAyMDMuNjUyIDE1MS45MzhDMjAzLjY1MiAxNTAuMDk3IDIwNC4wMzUgMTQ4LjQ2MiAyMDQuODAxIDE0Ny4wMzRDMjA1LjU4MiAxNDUuNTkxIDIwNi42NjQgMTQ0LjQ3MiAyMDguMDQ4IDE0My42NzZDMjA5LjQ0NyAxNDIuODgxIDIxMS4wNDUgMTQyLjQ4MyAyMTIuODQyIDE0Mi40ODNDMjE0LjE4MiAxNDIuNDgzIDIxNS4zNTMgMTQyLjc1NiAyMTYuMzU0IDE0My4zMDFDMjE3LjM3IDE0My44MzEgMjE4LjE1MSAxNDQuNTg5IDIxOC42OTYgMTQ1LjU3NkMyMTkuMjQxIDE0Ni41NDggMjE5LjUxMyAxNDcuNjc1IDIxOS41MTMgMTQ4Ljk1NkMyMTkuNTEzIDE1MC43ODIgMjE5LjEyMyAxNTIuNDE3IDIxOC4zNDIgMTUzLjg2QzIxNy41NjIgMTU1LjMwMyAyMTYuNDcyIDE1Ni40MyAyMTUuMDczIDE1Ny4yMzlDMjEzLjY3NCAxNTguMDQ5IDIxMi4wNjkgMTU4LjQ1NCAyMTAuMjU3IDE1OC40NTRaTTIxMC45MiAxNTQuNDM0QzIxMS43ODkgMTU0LjQzNCAyMTIuNTQ3IDE1NC4yMDYgMjEzLjE5NSAxNTMuNzQ5QzIxMy44NTggMTUzLjI5MyAyMTQuMzU5IDE1Mi42ODkgMjE0LjY5NyAxNTEuOTM4QzIxNS4wNTEgMTUxLjE3MiAyMTUuMjI4IDE1MC4zNDcgMjE1LjIyOCAxNDkuNDY0QzIxNS4yMjggMTQ4LjUyMSAyMTQuOTcgMTQ3Ljc5MiAyMTQuNDU0IDE0Ny4yNzdDMjEzLjk1NCAxNDYuNzQ3IDIxMy4yMzIgMTQ2LjQ4MiAyMTIuMjkgMTQ2LjQ4MkMyMTEuNDIxIDE0Ni40ODIgMjEwLjY1NSAxNDYuNzEgMjA5Ljk5MiAxNDcuMTY3QzIwOS4zMyAxNDcuNjA4IDIwOC44MjIgMTQ4LjIwNSAyMDguNDY4IDE0OC45NTZDMjA4LjExNSAxNDkuNzA3IDIwNy45MzggMTUwLjUzMiAyMDcuOTM4IDE1MS40M0MyMDcuOTM4IDE1Mi4zNTggMjA4LjE5NiAxNTMuMDk0IDIwOC43MTEgMTUzLjYzOUMyMDkuMjI2IDE1NC4xNjkgMjA5Ljk2MyAxNTQuNDM0IDIxMC45MiAxNTQuNDM0Wk0yMjYuMzYzIDE0Mi43MjZMMjI3LjkxIDE1My45NDhMMjMzLjQxIDE0Mi43MjZIMjM4LjAyN0wyMjkuODk4IDE1OC4zSDIyNC4zNzVMMjIxLjc0NyAxNDIuNzI2SDIyNi4zNjNaTTI0My4xMDkgMTQ2LjE1TDI0Mi42NjcgMTQ4LjczNUgyNDcuNjM3TDI0Ny4wNDEgMTUyLjAyNkgyNDIuMDcxTDI0MS41NjMgMTU0Ljg1NEgyNDcuMTk2TDI0Ni41OTkgMTU4LjNIMjM2LjYxNUwyMzkuMzc2IDE0Mi43MjZIMjQ5LjMzOEwyNDguNzQyIDE0Ni4xNUgyNDMuMTA5Wk0yNTguMzA0IDE0Mi43MjZDMjU5LjkzOCAxNDIuNzI2IDI2MS4xODMgMTQzLjA5NSAyNjIuMDM3IDE0My44MzFDMjYyLjg5MSAxNDQuNTUzIDI2My4zMTggMTQ1LjUxNyAyNjMuMzE4IDE0Ni43MjVDMjYzLjMxOCAxNDcuMDkzIDI2My4yODggMTQ3LjQyNCAyNjMuMjMgMTQ3LjcxOUMyNjMuMDUzIDE0OC43NzkgMjYyLjYwNCAxNDkuNzE0IDI2MS44ODIgMTUwLjUyNEMyNjEuMTYxIDE1MS4zMTkgMjYwLjIwMyAxNTEuODg2IDI1OS4wMSAxNTIuMjI1TDI2MS40NCAxNTguM0gyNTYuNjI1TDI1NC41NDggMTUyLjU1NkgyNTQuMDg0TDI1My4wNjggMTU4LjNIMjQ4LjcxN0wyNTEuNDc4IDE0Mi43MjZIMjU4LjMwNFpNMjU0LjYxNSAxNDkuNTk2SDI1Ni43NTdDMjU3LjkwNiAxNDkuNTk2IDI1OC41ODMgMTQ5LjA1MiAyNTguNzkgMTQ3Ljk2MkMyNTguODE5IDE0Ny43ODUgMjU4LjgzNCAxNDcuNjYgMjU4LjgzNCAxNDcuNTg2QzI1OC44MzQgMTQ3LjE4OSAyNTguNzAxIDE0Ni44NzkgMjU4LjQzNiAxNDYuNjU4QzI1OC4xODYgMTQ2LjQzOCAyNTcuODEgMTQ2LjMyNyAyNTcuMzEgMTQ2LjMyN0gyNTUuMTY3TDI1NC42MTUgMTQ5LjU5NlpNMjY5Ljc3MSAxNTguNDU0QzI2Ny45NzQgMTU4LjQ1NCAyNjYuNTI0IDE1OC4wODYgMjY1LjQxOSAxNTcuMzVDMjY0LjMzIDE1Ni41OTkgMjYzLjc4NSAxNTUuNTA5IDI2My43ODUgMTU0LjA4MUMyNjMuNzg1IDE1My45NjMgMjYzLjc5OSAxNTMuNzU3IDI2My44MjkgMTUzLjQ2MkgyNjguNDAyQzI2OC4zNTcgMTUzLjk2MyAyNjguNDYgMTU0LjM1MyAyNjguNzExIDE1NC42MzNDMjY4Ljk2MSAxNTQuOTEzIDI2OS4zNDQgMTU1LjA1MyAyNjkuODU5IDE1NS4wNTNDMjcwLjI4NyAxNTUuMDUzIDI3MC42MjUgMTU0Ljk1NyAyNzAuODc2IDE1NC43NjVDMjcxLjE0MSAxNTQuNTc0IDI3MS4yNzMgMTU0LjMwMiAyNzEuMjczIDE1My45NDhDMjcxLjI3MyAxNTMuNTM2IDI3MS4wODIgMTUzLjE5NyAyNzAuNjk5IDE1Mi45MzJDMjcwLjMzMSAxNTIuNjY3IDI2OS43MjcgMTUyLjM1OCAyNjguODg4IDE1Mi4wMDRDMjY4LjA0OCAxNTEuNjUxIDI2Ny4zNTYgMTUxLjMxOSAyNjYuODExIDE1MS4wMUMyNjYuMjY2IDE1MC42ODYgMjY1Ljc5NSAxNTAuMjUyIDI2NS4zOTcgMTQ5LjcwN0MyNjUgMTQ5LjE0NyAyNjQuODAxIDE0OC40NTUgMjY0LjgwMSAxNDcuNjNDMjY0LjgwMSAxNDYuNTU1IDI2NS4wNjYgMTQ1LjYzNSAyNjUuNTk2IDE0NC44NjlDMjY2LjEyNiAxNDQuMDg5IDI2Ni44NjMgMTQzLjUgMjY3LjgwNSAxNDMuMTAyQzI2OC43NjIgMTQyLjY5IDI2OS44NTIgMTQyLjQ4MyAyNzEuMDc0IDE0Mi40ODNDMjcyLjE3OSAxNDIuNDgzIDI3My4xNTggMTQyLjY2IDI3NC4wMTIgMTQzLjAxNEMyNzQuODY3IDE0My4zNTIgMjc1LjUyOSAxNDMuODQ2IDI3NiAxNDQuNDk0QzI3Ni40ODYgMTQ1LjE0MiAyNzYuNzI5IDE0NS45MDcgMjc2LjcyOSAxNDYuNzkxQzI3Ni43MjkgMTQ3LjAyNyAyNzYuNzIyIDE0Ny4yMDMgMjc2LjcwNyAxNDcuMzIxSDI3Mi4wNDZDMjcyLjA2MSAxNDcuMjQ3IDI3Mi4wNjggMTQ3LjE0NCAyNzIuMDY4IDE0Ny4wMTJDMjcyLjA2OCAxNDYuNjU4IDI3MS45NTggMTQ2LjM4NiAyNzEuNzM3IDE0Ni4xOTVDMjcxLjUxNiAxNDUuOTg4IDI3MS4yMTQgMTQ1Ljg4NSAyNzAuODMxIDE0NS44ODVDMjcwLjQzNCAxNDUuODg1IDI3MC4xMSAxNDUuOTg4IDI2OS44NTkgMTQ2LjE5NUMyNjkuNjI0IDE0Ni4zODYgMjY5LjUwNiAxNDYuNjU4IDI2OS41MDYgMTQ3LjAxMkMyNjkuNTA2IDE0Ny4zOTUgMjY5LjY5IDE0Ny43MjYgMjcwLjA1OCAxNDguMDA2QzI3MC40NDEgMTQ4LjI3MSAyNzEuMDMgMTQ4LjU4OCAyNzEuODI1IDE0OC45NTZDMjcyLjY4IDE0OS4zNTMgMjczLjM3OSAxNDkuNzI5IDI3My45MjQgMTUwLjA4MkMyNzQuNDg0IDE1MC40MjEgMjc0Ljk2MiAxNTAuODc4IDI3NS4zNiAxNTEuNDUyQzI3NS43NTcgMTUyLjAyNiAyNzUuOTU2IDE1Mi43MzMgMjc1Ljk1NiAxNTMuNTczQzI3NS45NTYgMTU0LjUgMjc1LjcwNiAxNTUuMzQgMjc1LjIwNSAxNTYuMDkxQzI3NC43MDUgMTU2LjgyNyAyNzMuOTkgMTU3LjQwOSAyNzMuMDYzIDE1Ny44MzZDMjcyLjEzNSAxNTguMjQ4IDI3MS4wMzggMTU4LjQ1NCAyNjkuNzcxIDE1OC40NTRaTTI4My43NzIgMTQ2LjE1TDI4My4zMzEgMTQ4LjczNUgyODguMzAxTDI4Ny43MDQgMTUyLjAyNkgyODIuNzM0TDI4Mi4yMjYgMTU0Ljg1NEgyODcuODU5TDI4Ny4yNjMgMTU4LjNIMjc3LjI3OEwyODAuMDM5IDE0Mi43MjZIMjkwLjAwMkwyODkuNDA1IDE0Ni4xNUgyODMuNzcyWk0yOTUuODc0IDE0Ni4xNUwyOTUuNDMzIDE0OC43MzVIMzAwLjQwM0wyOTkuODA2IDE1Mi4wMjZIMjk0LjgzNkwyOTQuMzI4IDE1NC44NTRIMjk5Ljk2MUwyOTkuMzY1IDE1OC4zSDI4OS4zOEwyOTIuMTQxIDE0Mi43MjZIMzAyLjEwNEwzMDEuNTA3IDE0Ni4xNUgyOTUuODc0WiIgZmlsbD0iIzM1MzUzNSIgLz4KPC9zdmc+"></a><b>Study Abroad Toolkit</b><a id="privacyLink" href="#usageSettings" hidden>Privacy</a><button type="button" id="rateTop" hidden>Feedback</button><a id="publicFeedback" href="https://github.com/studyoverseehq-star/study-abroad-toolkit/issues/new?title=Planner+feedback+%E2%80%94+&amp;body=Please+use+fictional+amounts+and+remove+personal+information.+This+issue+will+be+public.%0A%0AWhich+task+did+you+try%3F%0A%0AWhat+happened%3F%0A%0AWhat+would+make+it+easier%3F%0A%0ADevice+and+browser+%28optional%29" target="_blank" rel="noopener noreferrer">Feedback</a><button id="printTool" onclick="print()">Print / Save PDF</button></header>
 <main><div id="menu" aria-label="Planning tools">
 <button data-view="funding">Proof of funds</button>
 <button data-view="budget">Compare offers</button>
 <button data-view="finder">University finder</button>
 <button data-view="exchange">Currency converter</button>
 <button data-view="tasks">Checklist</button>
-</div>
-<div id="usagePrompt" hidden>
-  <div class="sharebox">
-   <div class="choiceSummary"><b>Help improve StudyOversee?</b>
-    <p>Share which tools you use, your study destination when you finish a report, and PDF requests. Your financial figures stay on your device.</p>
-   </div>
-   <div class="choiceBtns">
-    <button type="button" id="shareYes">Share usage</button>
-    <button type="button" id="shareNo">No thanks</button>
-   </div>
-  </div>
-  <details><summary>How usage counts work</summary>
-    <p>Sharing is optional. We keep daily totals, without names, IDs, universities, dates from the form, or amounts. Cloudflare processes normal connection information, including your IP address. You can change your choice in the footer. This choice is separate from basic Cloudflare Web Analytics and from feedback you send yourself.</p>
-  </details>
 </div>
 <div id="finder" class="panel" hidden>
 <h2>Find a university</h2>
@@ -486,7 +478,7 @@ article{padding:17px}
 <button id="forwardPOF" type="submit" class="primary">Continue to costs →</button>
 </div>
 <p id="exportStatus" role="status"></p>
-<div class="row privacy"><span>Use amounts only. Don’t enter bank or passport numbers.<br>POF entries stay in this tab and clear on reload.</span><button id="resetPOF" type="button">Start over</button></div>
+<div class="row privacy"><span>Use amounts only. Don’t enter bank or passport numbers.<br>Financial entries stay in this tab and clear on reload.</span><button id="resetPOF" type="button">Start over</button></div>
 </form>
 <div id="pout">
 <div class="receipt">
@@ -529,8 +521,19 @@ article{padding:17px}
 <p>For example, two extra months at £650 rent cost £1,300. An extra £1,000 scholarship still leaves that offer £300 more expensive if all other costs are equal.</p></details>
 <p><a href="https://github.com/studyoverseehq-star/study-abroad-toolkit/issues/new?title=Planner+feedback+%E2%80%94+&amp;body=Please+use+fictional+amounts+and+remove+personal+information.+This+issue+will+be+public.%0A%0AWhich+task+did+you+try%3F%0A%0AWhat+happened%3F%0A%0AWhat+would+make+it+easier%3F%0A%0ADevice+and+browser+%28optional%29" target="_blank" rel="noopener noreferrer">Share feedback on GitHub</a> · <a href="https://github.com/studyoverseehq-star/study-abroad-toolkit/issues" target="_blank" rel="noopener noreferrer">Find a task to contribute</a></p>
 GitHub issues are public. Use fictional figures and omit personal details.
-<p><button type="button" id="privacyChoice" hidden></button></p>
-<p>This site uses <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to measure visits and page performance. Optional usage counts are separate. The planner does not send your financial entries to analytics.</p><p><a href="https://studyoversee.com">StudyOversee</a> &nbsp; <a href="https://github.com/studyoverseehq-star/study-abroad-toolkit">GitHub</a></p></aside></main>
+<div id="usageSettings" tabindex="-1" hidden>
+ <div class="usageLine">
+  <h2>Privacy</h2>
+  <button type="button" id="privacyChoice" aria-pressed="false" aria-describedby="usageNote">
+   Usage counts <span id="usageState" aria-hidden="true">Off</span>
+   <span class="toggleTrack" aria-hidden="true"></span>
+  </button>
+ </div>
+ <p id="usageNote" role="status"></p>
+ <p id="countPolicy" hidden>We automatically count tool use, completed reports by study destination and PDF requests. Our dashboard shows daily totals for the last 90 days. Your financial figures, university and PDF stay out of these counts. We only count ratings you submit.</p>
+ <p><a href="https://www.cloudflare.com/web-analytics/" rel="noopener noreferrer" target="_blank">Cloudflare Web Analytics</a> measures visits and page performance. Cloudflare processes connection details, including IP addresses. Switching off stops new usage counts immediately. A saved preference also turns off Web Analytics on future page loads.</p>
+</div>
+<p><a href="https://studyoversee.com">StudyOversee</a> &nbsp; <a href="https://github.com/studyoverseehq-star/study-abroad-toolkit">GitHub</a></p></aside></main>
 <dialog id="rating" aria-labelledby="rateTitle">
  <div class="row"><h2 id="rateTitle">A quick question</h2><button id="closeRating" aria-label="Close feedback" type="button">×</button></div>
  <form id="ratingForm">
@@ -656,8 +659,6 @@ get('add').onclick=()=>edit(-1)
 currency.onchange=()=>{render();searchSchools()}
 render()
 function show(view){
- const anchor=view==='funding'?get('funding').querySelector('.phead'):get('menu')
- anchor.after(get('usagePrompt'))
  get('status').hidden=view!=='budget'
  get('offerFAQ').hidden=view!=='budget'
  get('printTool').hidden=view==='funding'
@@ -1011,36 +1012,64 @@ async function createStudyPDF(){
  return new Blob(parts,{type:'application/pdf'})
 }
 
-// New product counts use a separate, optional Worker. The UI never waits for analytics.
+// Send fixed event names only. The UI never waits for analytics.
 const usage=(()=>{
  const tools=new Set(['funding','budget','finder','exchange','tasks'])
  const seen=new Set(),destinations=new Map(Object.entries(countries).map(([code,label])=>[label,code]))
  destinations.set('Other destination','OTHER')
  const prefs='studyoversee.optional-counts.v1'
- const protectedMode=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'
- let collector='',consent='',reported=false,rated=false,sending=false
- try{consent=localStorage.getItem(prefs)||''}catch{}
- const allowed=()=>!!collector&&consent==='yes'&&!protectedMode()
- function permission(){
-  get('usagePrompt').hidden=!collector||!!consent||protectedMode()
-  get('privacyChoice').hidden=!collector||protectedMode()
-  get('privacyChoice').textContent='Optional usage counts '+(allowed()?'on':'off')+' · Change'
+ const onSite=location.origin==='https://studyoverseehq-star.github.io'&&
+   ['/study-abroad-toolkit/','/study-abroad-toolkit/index.html'].includes(location.pathname)
+ const protectedMode=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||
+   navigator.doNotTrack==='yes'||window.doNotTrack==='1'
+ const control=get('privacyChoice')
+ let collector='',preference=null,reported=false,rated=false,sending=false,temporary=false
+ // Read the earlier choice so that "No thanks" is preserved. Never create an ID.
+ function readPreference(){
+  try{preference=localStorage.getItem(prefs);temporary=false}
+  catch{preference='no';temporary=true}
  }
- function choose(value){
-  consent=value
-  try{localStorage.setItem(prefs,value)}catch{}
-  permission()
+ if(onSite)readPreference()
+ const enabled=()=>onSite&&!protectedMode()&&(preference===null||preference==='yes')
+ // Buffer only eligible action codes in memory while usage.json is loading.
+ let connecting=onSite
+ const pending=[]
+ const allowed=()=>(connecting||!!collector)&&enabled()
+ function count(key){
+  if(!allowed())return
+  if(collector)void send(key)
+  else pending.push(key)
  }
- get('shareYes').onclick=()=>choose('yes')
- get('shareNo').onclick=()=>choose('no')
- get('privacyChoice').onclick=()=>{
-  get('usagePrompt').hidden=false
-  get('shareYes').focus()
-  get('usagePrompt').scrollIntoView({block:'center'})
+ function updatePrivacy(){
+  if(!onSite)return
+  if(!enabled())pending.length=0
+  get('privacyLink').hidden=get('usageSettings').hidden=false
+  control.disabled=protectedMode()
+  control.setAttribute('aria-pressed',String(enabled()))
+  get('usageState').textContent=enabled()?'On':'Off'
+  get('usageNote').textContent=protectedMode()?'Your browser’s privacy signal keeps usage counts off.':
+    temporary?'This choice applies to this page only because browser storage is unavailable.':
+    'Your choice applies to this browser. You can change it at any time.'
+ }
+ control.onclick=()=>{
+  if(!onSite||protectedMode())return
+  preference=enabled()?'no':'yes'
+  try{localStorage.setItem(prefs,preference);temporary=false}catch{temporary=true}
+  updatePrivacy()
  }
  window.addEventListener('storage',e=>{
-  if(e.key===prefs||e.key===null){consent=e.newValue||'';permission()}
+  if(onSite&&(e.key===prefs||e.key===null)){
+   readPreference()
+   updatePrivacy()
+  }
  })
+ window.addEventListener('pageshow',e=>{
+  if(onSite&&e.persisted){
+   if(!temporary)readPreference()
+   updatePrivacy()
+  }
+ })
+ updatePrivacy()
  async function send(key){
   if(!collector)return false
   try{
@@ -1055,7 +1084,7 @@ const usage=(()=>{
  function tool(view){
   if(!allowed()||!tools.has(view)||seen.has(view))return
   seen.add(view)
-  void send('tool.'+view)
+  count('tool.'+view)
  }
  function completed(){
   const code=destinations.get(get('country').value)
@@ -1063,7 +1092,7 @@ const usage=(()=>{
   reported=true
   if(!allowed())return
   tool('funding')
-  void send('complete.'+code)
+  count('complete.'+code)
  }
  // Count actions, not automatic tab selection, initial examples, or field values.
  for(const [id,events] of [['finder',['input','change']],['exchange',['input','change']],['steps',['change']]]){
@@ -1107,8 +1136,7 @@ const usage=(()=>{
   sending=false
  }
  async function connect(){
-  if(location.origin!=='https://studyoverseehq-star.github.io'||
-     !['/study-abroad-toolkit/','/study-abroad-toolkit/index.html'].includes(location.pathname))return
+  if(!onSite)return
   try{
    const response=await fetch('./usage.json',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(5000)})
    if(!response.ok)return
@@ -1118,11 +1146,16 @@ const usage=(()=>{
    get('publicFeedback').hidden=true
    get('rateTop').hidden=false
    get('reportInvite').hidden=false
-   permission()
+   get('countPolicy').hidden=false
   }catch{ /* Offline, unconfigured or blocked. Keep the public feedback link. */ }
+  finally{
+   connecting=false
+   if(collector&&enabled())for(const key of pending)void send(key)
+   pending.length=0
+  }
  }
  void connect()
- return {tool,completed,newPlan(){reported=false},pdf(){if(allowed())void send('pdf')}}
+ return {enabled,tool,completed,newPlan(){reported=false},pdf(){count('pdf')}}
 })()
 
 // Fixed reference data, not a live policy feed. Confirm the rules when applying.
@@ -1559,8 +1592,7 @@ function convertBank(minor,quote){
 </script>
 <!-- Cloudflare Web Analytics -->
 <script>
-if(location.origin==='https://studyoverseehq-star.github.io'&&
-   !navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
+if(usage.enabled()){
  const beacon=document.createElement('script')
  beacon.type='module';beacon.src='https://static.cloudflareinsights.com/beacon.min.js'
  beacon.setAttribute('data-cf-beacon','{"token": "d7e7775051eb40d29f222196b0c2a38e"}')

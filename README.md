@@ -53,11 +53,13 @@ Proof of funds entries are held in the current page and clear on reload or when 
 
 Download index.html to use the calculators offline. On the published site, Cloudflare Web Analytics measures visits and page performance. Files opened locally do not load that beacon. Budget entries stay out of analytics. The optional rate request sends the currency pair to api.frankfurter.dev, which also sees normal network metadata such as your IP address. The amount stays local. Official resources open external websites. Funding and exchange figures are temporary. Shortlists and checklist progress persist on the same browser and origin when storage is available.
 
-### Optional usage counts and feedback
+### Automatic usage counts and feedback
 
-On the official site, if the counter is connected, choose **Share usage** or **No thanks**. You can change your choice in the footer. The browser stores that preference locally. The calculator and PDF export work either way. Global Privacy Control or Do Not Track disables optional counts and the Cloudflare Web Analytics beacon. The usage choice applies to the additional counts only.
+The published calculator counts activity automatically when its counter is connected. Choose **Privacy** at the top of the page to turn **Usage counts** off or on. Turning counts off stops new calculator events immediately and keeps Cloudflare Web Analytics from loading on the next visit or reload. The calculator and PDF export work either way.
 
-- Opting in sends a fixed action code when you use a tool, finish a report or request a PDF. The report code includes the study destination, such as `complete.GB`. We count one report per plan and one use of each tool per page load. PDF requests count browser download attempts. A completed save cannot be confirmed.
+The site reads your existing preference. If you previously chose **No thanks**, counts stay off. We save a preference in your browser only when you change the switch. Global Privacy Control or Do Not Track keeps both types of measurement off. If browser storage is unavailable, counts start off and a change applies to the current page only.
+
+- The calculator sends a fixed action code when you use a tool, finish a report or request a PDF. Report codes include the study destination, such as `complete.GB`. We count one report per plan and one use of each tool per page load. PDF requests count download attempts. The browser cannot confirm that you saved the file.
 - **Feedback** lets you send a Yes, Partly or No answer independently of usage sharing. The button confirms receipt only after the counter accepts your answer. A GitHub issue is public and separate from this rating.
 - Our counter stores only daily UTC totals by action in Cloudflare D1. It removes records older than the latest 90 calendar days on the next read or write. We send no names, institutions, bank details, application dates, amounts, PDF contents or personal identifiers in these events. Cloudflare processes ordinary network metadata, including IP addresses. These figures count actions and may include repeat use or automated requests.
 
