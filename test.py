@@ -56,6 +56,29 @@ with sync_playwright() as engine:
     page.click('#fetchRate')
     page.get_by_text('Rate unavailable',exact=False).wait_for()
     assert not page.input_value('#rate')
+
+    # A delayed reference rate must not replace a rate typed while the request was pending.
+    held = []
+    page.route('https://api.frankfurter.dev/**', lambda route: held.append(route), times=1)
+    # Record the page's read of the response so the test can wait for it instead of sleeping.
+    page.evaluate('''() => {
+      const read = Response.prototype.json
+      Response.prototype.json = function () { return window.lateRate = read.call(this) }
+    }''')
+    with page.expect_request('https://api.frankfurter.dev/**'):
+        page.click('#fetchRate')
+    assert 'Looking up rate' in page.inner_text('#source')
+    page.fill('#rate','2.5')
+    assert page.inner_text('#source') == 'Manual rate'
+    assert '73,000' in page.inner_text('#converted')
+    held.pop().fulfill(json=dict(base='USD',quote='NGN',rate=3,date='2026-01-01'))
+    # Wait until the page has read the delayed response and acted on it.
+    page.wait_for_function('window.lateRate')
+    page.evaluate('window.lateRate')
+    assert page.input_value('#rate') == '2.5', page.input_value('#rate')
+    assert '73,000' in page.inner_text('#converted'), page.inner_text('#converted')
+    assert page.inner_text('#source') == 'Manual rate', page.inner_text('#source')
+
     page.select_option('#quote','USD')
     assert page.input_value('#rate') == '1'
     page.click('[data-view=tasks]')
